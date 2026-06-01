@@ -1,11 +1,18 @@
+# PRACTIS IA — Configuración Netlify (Edge Functions + streaming)
+# Las Edge Functions soportan streaming SSE nativo y tienen 50s de timeout
+# (vs 10s de las Functions clásicas). Por eso el plan de 30/60/90 ya no truena.
+
 [build]
-  functions = "netlify/functions"
   publish = "."
 
-[functions]
-  node_bundler = "esbuild"
+# El endpoint /api/chat ahora lo sirve la Edge Function chat.js,
+# que declara su propio config.path = "/api/chat" dentro del archivo.
+# Por eso ya NO necesitamos el bloque [[redirects]] viejo ni [functions].
 
-[[redirects]]
-  from = "/api/chat"
-  to = "/.netlify/functions/chat"
-  status = 200
+# Headers de seguridad (buena práctica)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
