@@ -466,7 +466,9 @@ function renderMessages() {
   requestAnimationFrame(() => { feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); });
 }
 
-async function callAPI(messages) {
+// Lee el stream SSE de Anthropic (reenviado por la Edge Function) y va
+// entregando el texto acumulado a onChunk conforme llega, token por token.
+async function callAPIStream(messages, onChunk) {
   try {
     const response = await fetch('/api/chat', {
       method: 'POST',
@@ -474,46 +476,99 @@ async function callAPI(messages) {
       body: JSON.stringify({ messages }),
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error('Backend error:', data);
-      return '**Error de servicio:** ' + (data.error || 'desconocido') + '\n\nIntenta de nuevo en unos segundos.';
+    if (!response.ok || !response.body) {
+      let errData = {};
+      try { errData = await response.json(); } catch {}
+      console.error('Backend error:', errData);
+      return { ok: false, text: '**Error de servicio:** ' + (errData.error || 'desconocido') + '\n\nIntenta de nuevo en unos segundos.' };
     }
 
-    return data.text || 'Sin respuesta. Intenta de nuevo.';
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullText = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop(); // guarda la última línea incompleta
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data:')) continue;
+        const dataStr = trimmed.slice(5).trim();
+        if (!dataStr || dataStr === '[DONE]') continue;
+        try {
+          const ev = JSON.parse(dataStr);
+          if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') {
+            fullText += ev.delta.text;
+            if (onChunk) onChunk(fullText);
+          }
+        } catch { /* Anthropic envía otros eventos; los ignoramos */ }
+      }
+    }
+
+    return { ok: true, text: fullText || 'Sin respuesta. Intenta de nuevo.' };
   } catch (err) {
     console.error('Network error:', err);
-    return '**Problema de conexión.** Verifica tu internet e intenta de nuevo.\n\n*' + (err.message || 'desconocido') + '*';
+    return { ok: false, text: '**Problema de conexión.** Verifica tu internet e intenta de nuevo.\n\n*' + (err.message || 'desconocido') + '*' };
   }
+}
+
+// Orquesta una respuesta en streaming: muestra los dots hasta el primer token,
+// luego va pintando solo el último globo de PRACTIS IA (sin re-render completo).
+async function runStream(messagesToSend) {
+  state.isLoading = true;
+  renderMessages(); // muestra los dots "diagnosticando…"
+
+  let assistantAdded = false;
+  let aiDiv = null;
+  const feed = document.getElementById('chat-feed');
+
+  const result = await callAPIStream(messagesToSend, (partialText) => {
+    if (!assistantAdded) {
+      // Primer token: quita los dots, agrega el globo del asistente
+      state.isLoading = false;
+      state.messages.push({ role: 'assistant', content: partialText });
+      renderMessages();
+      const aiDivs = document.getElementById('chat-messages').querySelectorAll('.msg-ai');
+      aiDiv = aiDivs[aiDivs.length - 1];
+      assistantAdded = true;
+    } else {
+      // Tokens siguientes: actualiza SOLO el último globo (eficiente, sin parpadeo)
+      state.messages[state.messages.length - 1].content = partialText;
+      if (aiDiv) aiDiv.innerHTML = renderMarkdown(partialText);
+    }
+    feed.scrollTo({ top: feed.scrollHeight });
+  });
+
+  // Cierre: si no llegó ningún token (error), agrega el mensaje de error;
+  // si sí llegó, fija el texto final y hace un render limpio.
+  if (!assistantAdded) {
+    state.isLoading = false;
+    state.messages.push({ role: 'assistant', content: result.text });
+  } else {
+    state.messages[state.messages.length - 1].content = result.text;
+  }
+  renderMessages();
+  focusChatInput();
 }
 
 async function startConversation(text) {
   if (!text.trim()) return;
   state.messages = [{ role: 'user', content: text.trim() }];
-  state.isLoading = true;
   showScreen('chat');
-  renderMessages();
-  const aiText = await callAPI(state.messages);
-  state.messages.push({ role: 'assistant', content: aiText });
-  state.isLoading = false;
-  renderMessages();
-  focusChatInput();
+  await runStream([...state.messages]);
 }
 
 async function sendMessage(text) {
   if (!text.trim() || state.isLoading) return;
   state.messages.push({ role: 'user', content: text.trim() });
-  state.isLoading = true;
-  renderMessages();
   document.getElementById('chat-input').value = '';
   autoResizeChatInput();
   updateChatSubmitState();
-  const aiText = await callAPI(state.messages);
-  state.messages.push({ role: 'assistant', content: aiText });
-  state.isLoading = false;
-  renderMessages();
-  focusChatInput();
+  await runStream([...state.messages]);
 }
 
 function resetConversation() {
