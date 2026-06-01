@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0F2820" />
+<title>PRACTIS IA Independiente — Tu práctica vive · Tú la diriges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:          #0F2820;
+    --bg-elev:     #163328;
+    --bg-deep:     #0A1F18;
+    --gold:        #C9A961;
+    --gold-bright: #E5C97A;
+    --gold-faint:  #5A4A2C;
+    --cream:       #F4E9CC;
+    --cream-soft:  #D8CBA5;
+    --olive:       #8FA593;
+    --olive-deep:  #5A6F60;
+    --hairline:    #2A4536;
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-serif:   'Fraunces', Georgia, serif;
+    --font-sans:    'Instrument Sans', system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--cream); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  ::selection { background: var(--gold); color: var(--bg); }
+  button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+  textarea { font: inherit; }
+
+  #app { height: 100vh; height: 100dvh; width: 100%; overflow-y: auto; background: var(--bg); }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .screen-chat.active { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+
+  .gold-bar { height: 3px; background: linear-gradient(90deg, transparent 0%, var(--gold) 15%, var(--gold) 85%, transparent 100%); }
+
+  .header { background: var(--bg); border-bottom: 1px solid var(--hairline); }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .header-chat { position: sticky; top: 0; z-index: 10; }
+  .header-chat .header-inner { max-width: 960px; padding: 16px 24px; }
+  @media (min-width: 1024px) { .header-inner { padding: 24px 40px; } }
+
+  .logo { display: flex; align-items: stretch; gap: 14px; }
+  .logo-mark { flex-shrink: 0; color: var(--gold); }
+  .logo-divider { width: 1px; background: var(--gold); opacity: 0.7; align-self: stretch; }
+  .logo-text { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .logo-name { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; color: var(--gold); font-size: 1.4rem; line-height: 1; }
+  .logo-sub { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.22em; color: var(--olive); font-size: 0.62rem; text-transform: uppercase; }
+  .logo-compact .logo-mark { transform: scale(0.85); transform-origin: left center; }
+  .logo-compact .logo-name { font-size: 1.2rem; }
+  .logo-compact .logo-sub { font-size: 0.58rem; }
+
+  .version-tag { font-family: var(--font-sans); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--olive); text-transform: uppercase; flex-shrink: 0; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 56px 24px; }
+  @media (min-width: 1024px) { .container { padding: 80px 40px; } }
+
+  .hero { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
+  @media (min-width: 1024px) { .hero { grid-template-columns: 8fr 4fr; margin-bottom: 80px; } }
+
+  .eyebrow { font-family: var(--font-sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+  .eyebrow-bright { color: var(--gold-bright); }
+
+  .hero-title { font-family: var(--font-serif); font-weight: 400; line-height: 0.98; letter-spacing: -0.01em; color: var(--cream); font-size: clamp(2.5rem, 6.5vw, 4.8rem); }
+  .hero-title em { font-style: italic; color: var(--gold-bright); font-weight: 500; }
+  .hero-sub-col { padding-top: 0; }
+  @media (min-width: 1024px) { .hero-sub-col { padding-top: 32px; } }
+  .hero-sub { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.65; color: var(--cream-soft); }
+  .hero-sub em { font-family: var(--font-serif); color: var(--gold); }
+  .hero-sub + .hero-sub { margin-top: 16px; }
+  .hero-sub strong { font-weight: 600; color: var(--gold-bright); }
+
+  .value-grid { display: grid; grid-template-columns: 1fr; gap: 40px 32px; margin-bottom: 64px; }
+  @media (min-width: 640px) { .value-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .value-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 80px; } }
+
+  .value-prop { border-top: 1px solid var(--gold); padding-top: 18px; }
+  .value-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .value-num { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--gold); }
+  .value-h { font-family: var(--font-serif); font-weight: 500; font-size: 1.125rem; line-height: 1.2; color: var(--cream); }
+  .value-p { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6; color: var(--cream-soft); padding-left: 28px; }
+
+  .ejes-band { background: var(--bg-deep); border: 1px solid var(--hairline); margin: 0 -24px 64px; padding: 40px 24px; position: relative; }
+  .ejes-band::before, .ejes-band::after { content: ''; position: absolute; left: 24px; right: 24px; height: 1px; background: var(--gold); opacity: 0.4; }
+  .ejes-band::before { top: 0; }
+  .ejes-band::after { bottom: 0; }
+  @media (min-width: 1024px) { .ejes-band { margin: 0 -40px 80px; padding: 48px 40px; } .ejes-band::before, .ejes-band::after { left: 40px; right: 40px; } }
+  .ejes-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+  @media (min-width: 768px) { .ejes-grid { grid-template-columns: repeat(5, 1fr); gap: 24px; } }
+  .eje-num { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--gold-bright); margin-bottom: 10px; }
+  .eje-name { font-family: var(--font-serif); font-weight: 500; font-size: 1.1rem; color: var(--cream); line-height: 1.2; margin-bottom: 8px; }
+  .eje-line { font-family: var(--font-serif); font-style: italic; font-size: 0.85rem; line-height: 1.4; color: var(--olive); }
+
+  .starters-intro { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 40px; }
+  @media (min-width: 1024px) { .starters-intro { grid-template-columns: 5fr 7fr; } }
+  .starters-title { font-family: var(--font-serif); font-weight: 400; color: var(--cream); font-size: clamp(1.8rem, 3.5vw, 2.4rem); line-height: 1.05; }
+  .starters-sub-col { padding-top: 0; }
+  @media (min-width: 1024px) { .starters-sub-col { padding-top: 24px; } }
+  .starters-sub { font-family: var(--font-sans); line-height: 1.65; color: var(--cream-soft); }
+
+  .starter-group { margin-bottom: 40px; }
+  .starter-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 768px) { .starter-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .starter-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .prompt-card { text-align: left; width: 100%; background: var(--bg-elev); border: 1px solid var(--hairline); border-radius: 2px; padding: 16px 20px; transition: background 0.2s, border-color 0.2s; font-family: var(--font-sans); }
+  .prompt-card:hover { background: #1B3D2E; border-color: var(--gold); }
+  .prompt-text { color: var(--cream); font-size: 0.95rem; line-height: 1.45; }
+  .prompt-cta { display: flex; align-items: center; gap: 6px; margin-top: 12px; opacity: 0.7; color: var(--gold-bright); transition: opacity 0.2s; }
+  .prompt-card:hover .prompt-cta { opacity: 1; }
+  .prompt-cta-text { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; }
+
+  .input-area { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--gold); }
+  .input-wrap { position: relative; }
+  .textarea { width: 100%; background: var(--bg-elev); border: 1px solid var(--gold); color: var(--cream); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; padding: 16px 20px; padding-right: 128px; resize: none; border-radius: 2px; transition: border-color 0.2s; outline: none; }
+  .textarea::placeholder { color: var(--olive-deep); }
+  .textarea:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright); }
+
+  .btn-primary { position: absolute; bottom: 12px; right: 12px; padding: 10px 20px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; text-transform: uppercase; }
+  .btn-primary:hover:not(:disabled) { background: var(--gold-bright); }
+  .btn-primary:disabled { background: var(--olive-deep); color: var(--bg); cursor: not-allowed; opacity: 0.6; }
+
+  .disclaimer { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--hairline); }
+  .disclaimer p { font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.65; color: var(--olive); max-width: 720px; }
+  .disclaimer-footer { margin-top: 20px; font-family: var(--font-sans); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--olive-deep); text-transform: uppercase; }
+
+  .chat-feed { flex: 1; overflow-y: auto; }
+  .chat-messages { max-width: 960px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 24px; }
+  @media (min-width: 1024px) { .chat-messages { padding: 32px 32px; } }
+
+  .msg-row { display: flex; }
+  .msg-row.user { justify-content: flex-end; }
+  .msg-bubble-user { max-width: 85%; }
+  @media (min-width: 768px) { .msg-bubble-user { max-width: 75%; } }
+  .msg-bubble-ai { max-width: 92%; width: 100%; }
+  @media (min-width: 768px) { .msg-bubble-ai { max-width: 85%; } }
+
+  .msg-label { font-family: var(--font-sans); font-weight: 600; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .msg-label-user { justify-content: flex-end; }
+
+  .msg-user { background: var(--gold); color: var(--bg); border-radius: 2px; padding: 14px 20px; font-family: var(--font-sans); font-size: 0.98rem; line-height: 1.6; font-weight: 500; }
+  .msg-user p + p { margin-top: 8px; }
+
+  .msg-ai { background: var(--bg-elev); border: 1px solid var(--hairline); border-left: 3px solid var(--gold); border-radius: 2px; padding: 18px 22px; font-family: var(--font-sans); font-size: 0.98rem; line-height: 1.6; color: var(--cream-soft); }
+  @media (min-width: 768px) { .msg-ai { padding: 20px 24px; } }
+
+  .md > * + * { margin-top: 14px; }
+  .md h2 { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; color: var(--cream); margin-top: 16px; margin-bottom: 4px; }
+  .md h3 { font-family: var(--font-serif); font-weight: 600; font-size: 1.125rem; color: var(--cream); margin-top: 12px; margin-bottom: 4px; }
+  .md h4 { font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem; color: var(--gold-bright); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 8px; margin-bottom: 2px; }
+  .md p { color: var(--cream-soft); line-height: 1.6; }
+  .md strong { font-weight: 600; color: var(--cream); }
+  .md em { font-style: italic; color: var(--olive); }
+  .md code { font-family: var(--font-mono); font-size: 0.9em; padding: 2px 6px; border-radius: 3px; background: var(--bg-deep); color: var(--gold); border: 1px solid var(--hairline); }
+  .md ul, .md ol { list-style: none; padding: 0; }
+  .md ul li, .md ol li { display: flex; gap: 12px; color: var(--cream-soft); line-height: 1.6; }
+  .md ul li + li, .md ol li + li { margin-top: 6px; }
+  .md ul li::before { content: "◆"; color: var(--gold); font-size: 0.6rem; margin-top: 7px; flex-shrink: 0; }
+  .md ol { counter-reset: list; }
+  .md ol li { counter-increment: list; }
+  .md ol li::before { content: counter(list) "."; font-family: var(--font-display); font-weight: 600; color: var(--gold); min-width: 20px; flex-shrink: 0; }
+  .md blockquote { padding: 4px 16px; border-left: 2px solid var(--gold); font-family: var(--font-serif); font-style: italic; color: var(--cream); }
+  .md hr { border: none; border-top: 1px solid var(--hairline); margin: 16px 0; }
+
+  .loading-bubble { background: var(--bg-elev); border: 1px solid var(--hairline); border-left: 3px solid var(--gold); border-radius: 2px; padding: 16px 24px; display: flex; align-items: center; gap: 6px; }
+  .loading-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: practisDot 1.4s infinite ease-in-out; }
+  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+  .loading-text { margin-left: 12px; font-family: var(--font-serif); font-style: italic; font-size: 0.875rem; color: var(--olive); }
+
+  @keyframes practisDot { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+
+  .chat-input-area { background: var(--bg); border-top: 1px solid var(--gold); }
+  .chat-input-inner { max-width: 960px; margin: 0 auto; padding: 16px 20px; }
+  @media (min-width: 1024px) { .chat-input-inner { padding: 18px 32px; } }
+  .chat-textarea { width: 100%; background: var(--bg-elev); border: 1px solid var(--hairline); color: var(--cream); font-family: var(--font-sans); font-size: 0.98rem; line-height: 1.55; padding: 14px 20px; padding-right: 112px; resize: none; border-radius: 2px; min-height: 52px; max-height: 200px; transition: border-color 0.2s; outline: none; }
+  .chat-textarea::placeholder { color: var(--olive-deep); }
+  .chat-textarea:focus { border-color: var(--gold); }
+  .chat-textarea:disabled { opacity: 0.5; }
+
+  .btn-chat { position: absolute; bottom: 10px; right: 10px; padding: 9px 16px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 6px; transition: background 0.2s; text-transform: uppercase; }
+  .btn-chat:hover:not(:disabled) { background: var(--gold-bright); }
+  .btn-chat:disabled { background: var(--olive-deep); color: var(--bg); cursor: not-allowed; opacity: 0.6; }
+
+  .chat-hint { margin-top: 10px; font-family: var(--font-sans); font-size: 0.7rem; color: var(--olive-deep); display: flex; justify-content: space-between; align-items: center; }
+  .chat-hint .hint-right { display: none; }
+  @media (min-width: 768px) { .chat-hint .hint-right { display: inline; } }
+
+  .btn-reset { font-family: var(--font-sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--olive); text-transform: uppercase; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+  .btn-reset:hover { color: var(--gold); }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-faint); }
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+
+<div id="app">
+
+  <!-- WELCOME -->
+  <div id="welcome-screen" class="screen active">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <svg class="logo-mark" width="54" height="54" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-label="PRACTIS">
+            <path d="M 27 5 L 46 16 L 46 38 L 27 49 L 8 38 L 8 16 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="27" y="35" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">P</text>
+          </svg>
+          <div class="logo-divider"></div>
+          <div class="logo-text">
+            <span class="logo-name">PRACTIS</span>
+            <span class="logo-sub">IA Independiente</span>
+          </div>
+        </div>
+        <span class="version-tag">v1.0 · México</span>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Un asesor — no un chatbot</div>
+          <h1 class="hero-title">El asesor de cabecera del <em>empresario mexicano.</em></h1>
+        </div>
+        <div class="hero-sub-col">
+          <p class="hero-sub">Para profesionistas independientes y dueños de pequeñas empresas que ya pasaron de <em>"cómo arranco"</em> a <em>"cómo crezco sin morir en el intento"</em>.</p>
+          <p class="hero-sub">Te devuelve <strong>plan</strong>, no motivación.</p>
+        </div>
+      </section>
+
+      <section class="value-grid">
+        <div class="value-prop"><div class="value-head"><span class="value-num">01</span><h3 class="value-h">Contexto fiscal mexicano</h3></div><p class="value-p">SAT, RESICO, ISR, IVA, factura electrónica, LFT, IMSS. No te convierte pesos a dólares ni te pone ejemplos de Silicon Valley.</p></div>
+        <div class="value-prop"><div class="value-head"><span class="value-num">02</span><h3 class="value-h">Memoria viva, no goldfish</h3></div><p class="value-p">Recuerda tu giro, tus números, tus retos pasados, los compromisos que te pusiste la última vez.</p></div>
+        <div class="value-prop"><div class="value-head"><span class="value-num">03</span><h3 class="value-h">Diagnóstico antes de prescribir</h3></div><p class="value-p">Pregunta antes de aconsejar. Tres datos antes de un plan. Cero respuestas genéricas de YouTube.</p></div>
+        <div class="value-prop"><div class="value-head"><span class="value-num">04</span><h3 class="value-h">Los 5 ejes que mueven una empresa</h3></div><p class="value-p">Finanzas · Operación · Comercial · Recursos Humanos · Visión y Legado. Cubre el ciclo completo del dueño.</p></div>
+      </section>
+
+      <section class="ejes-band">
+        <div class="eyebrow eyebrow-bright">Los cinco ejes vivos</div>
+        <div class="ejes-grid">
+          <div><div class="eje-num">01</div><div class="eje-name">Administración y Finanzas</div><div class="eje-line">Tu negocio en números, sin mentirte.</div></div>
+          <div><div class="eje-num">02</div><div class="eje-name">Operación</div><div class="eje-line">Cómo funciona cuando tú no estás.</div></div>
+          <div><div class="eje-num">03</div><div class="eje-name">Área Comercial</div><div class="eje-line">Clientes sin sentirte vendedor de tianguis.</div></div>
+          <div><div class="eje-num">04</div><div class="eje-name">Recursos Humanos</div><div class="eje-line">Tu equipo: palanca o jaula.</div></div>
+          <div><div class="eje-num">05</div><div class="eje-name">Visión y Legado</div><div class="eje-line">Tu negocio con vida propia.</div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="starters-intro">
+          <div><div class="eyebrow">Comienza por uno</div><h2 class="starters-title">Una pregunta concreta abre la puerta.</h2></div>
+          <div class="starters-sub-col"><p class="starters-sub">Elige la que más se parezca a lo que te quita el sueño esta semana — o escribe la tuya abajo. No te va a hacer rellenar formularios. Va a empezar diagnosticando.</p></div>
+        </div>
+
+        <div id="starters-container"></div>
+
+        <div class="input-area">
+          <div class="eyebrow">O escribe lo tuyo</div>
+          <div class="input-wrap">
+            <textarea id="welcome-input" class="textarea" rows="3" placeholder="Ej: Tengo una clínica dental con 2 empleados desde hace 4 años. Quiero abrir un segundo consultorio pero no sé si los números me dan…"></textarea>
+            <button id="welcome-submit" class="btn-primary" disabled><span>Empezar</span><span>→</span></button>
+          </div>
+        </div>
+
+        <footer class="disclaimer">
+          <p>Cuando una pregunta requiere abogado, contador titulado o profesional de salud mental, PRACTIS IA te lo dirá sin titubear. No finge experticia que no tiene. Para casos de decisión vinculante en fiscal, legal o salud, consulta a un profesional humano calificado.</p>
+          <p class="disclaimer-footer">PRACTIS · Tu práctica vive · Tú la diriges</p>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chat-screen" class="screen screen-chat">
+    <header class="header header-chat">
+      <div class="header-inner">
+        <div class="logo logo-compact">
+          <svg class="logo-mark" width="40" height="40" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-label="PRACTIS">
+            <path d="M 27 5 L 46 16 L 46 38 L 27 49 L 8 38 L 8 16 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="27" y="35" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">P</text>
+          </svg>
+          <div class="logo-divider"></div>
+          <div class="logo-text"><span class="logo-name">PRACTIS</span><span class="logo-sub">IA Independiente</span></div>
+        </div>
+        <button id="reset-btn" class="btn-reset"><span>Nueva sesión</span><span>↺</span></button>
+      </div>
+    </header>
+
+    <div id="chat-feed" class="chat-feed">
+      <div id="chat-messages" class="chat-messages"></div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="chat-input-inner">
+        <div class="input-wrap">
+          <textarea id="chat-input" class="chat-textarea" rows="1" placeholder="Sigue la conversación…"></textarea>
+          <button id="chat-submit" class="btn-chat" disabled><span>Enviar</span><span>→</span></button>
+        </div>
+        <div class="chat-hint">
+          <span>Enter para enviar · Shift+Enter para línea nueva</span>
+          <span class="hint-right">Tu práctica vive · Tú la diriges</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STARTER_GROUPS = [
+  { eyebrow: "Si vienes con un dolor activo", prompts: [
+    "Llevo años con los mismos precios y me da miedo subirlos. ¿Cómo lo hago sin perder clientes?",
+    "No sé cuánto gano realmente en mi negocio. Ayúdame a sacar los números reales.",
+    "Tengo un empleado que no rinde y no sé qué hacer.",
+    "Quiero irme de vacaciones pero todo depende de mí. ¿Por dónde empiezo?",
+    "Llevo 5 años igual. No avanzo, no retrocedo. ¿Qué está pasando?",
+  ]},
+  { eyebrow: "Si quieres mapeo estratégico", prompts: [
+    "Haz un diagnóstico rápido de mi negocio en los 5 ejes.",
+    "Quiero hacer mi planeación del trimestre. Guíame.",
+    "Ayúdame a definir mi cliente ideal con precisión.",
+  ]},
+  { eyebrow: "Si vienes con un tema delicado", prompts: [
+    "Mi mejor cliente representa demasiado de mis ingresos y me preocupa. ¿Qué hago?",
+    "Estoy considerando despedir a alguien. Ayúdame a pensarlo bien.",
+  ]},
+];
+
+const state = { messages: [], isLoading: false };
+
+function renderStarters() {
+  const container = document.getElementById('starters-container');
+  container.innerHTML = '';
+  STARTER_GROUPS.forEach(group => {
+    const groupEl = document.createElement('div');
+    groupEl.className = 'starter-group';
+    const eyebrow = document.createElement('div');
+    eyebrow.className = 'eyebrow';
+    eyebrow.textContent = group.eyebrow;
+    groupEl.appendChild(eyebrow);
+    const grid = document.createElement('div');
+    grid.className = 'starter-grid';
+    group.prompts.forEach(prompt => {
+      const btn = document.createElement('button');
+      btn.className = 'prompt-card';
+      btn.innerHTML = `<p class="prompt-text">"${escapeHtml(prompt)}"</p>
+        <div class="prompt-cta"><span class="prompt-cta-text">Comenzar con esta</span><span>→</span></div>`;
+      btn.addEventListener('click', () => startConversation(prompt));
+      grid.appendChild(btn);
+    });
+    groupEl.appendChild(grid);
+    container.appendChild(groupEl);
+  });
+}
+
+function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function parseInline(text) {
+  let html = escapeHtml(text);
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/(^|[^*])\*([^*\s][^*]*[^*\s]|[^*\s])\*(?!\*)/g, '$1<em>$2</em>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return html;
+}
+
+function renderMarkdown(text) {
+  const lines = text.split('\n');
+  const blocks = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (line.trim() === '') { i++; continue; }
+    const h = line.match(/^(#{1,3})\s+(.+)/);
+    if (h) { blocks.push({ type: 'h' + h[1].length, content: h[2] }); i++; continue; }
+    if (/^[-•*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^[-•*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^[-•*]\s+/, '')); i++; }
+      blocks.push({ type: 'ul', items }); continue;
+    }
+    if (/^\d+[.)]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\d+[.)]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\d+[.)]\s+/, '')); i++; }
+      blocks.push({ type: 'ol', items }); continue;
+    }
+    if (line.startsWith('> ')) {
+      const q = [];
+      while (i < lines.length && lines[i].startsWith('> ')) { q.push(lines[i].replace(/^>\s/, '')); i++; }
+      blocks.push({ type: 'quote', content: q.join(' ') }); continue;
+    }
+    if (/^[-=─═*_]{3,}$/.test(line)) { blocks.push({ type: 'hr' }); i++; continue; }
+    const para = [line];
+    i++;
+    while (i < lines.length && lines[i].trim() !== '' && !/^#{1,3}\s/.test(lines[i]) && !/^[-•*]\s/.test(lines[i]) && !/^\d+[.)]\s/.test(lines[i]) && !lines[i].startsWith('> ') && !/^[-=─═*_]{3,}$/.test(lines[i])) {
+      para.push(lines[i]); i++;
+    }
+    blocks.push({ type: 'p', content: para.join(' ') });
+  }
+  return blocks.map(b => {
+    switch (b.type) {
+      case 'h1': return `<h2>${parseInline(b.content)}</h2>`;
+      case 'h2': return `<h3>${parseInline(b.content)}</h3>`;
+      case 'h3': return `<h4>${parseInline(b.content)}</h4>`;
+      case 'ul': return `<ul>${b.items.map(it => `<li><span>${parseInline(it)}</span></li>`).join('')}</ul>`;
+      case 'ol': return `<ol>${b.items.map(it => `<li><span>${parseInline(it)}</span></li>`).join('')}</ol>`;
+      case 'quote': return `<blockquote>${parseInline(b.content)}</blockquote>`;
+      case 'hr': return `<hr>`;
+      default: return `<p>${parseInline(b.content)}</p>`;
+    }
+  }).join('');
+}
+
+function logoMarkSVG(size) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 27 5 L 46 16 L 46 38 L 27 49 L 8 38 L 8 16 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <text x="27" y="35" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">P</text>
+  </svg>`;
+}
+
+function renderMessages() {
+  const container = document.getElementById('chat-messages');
+  container.innerHTML = '';
+  state.messages.forEach(msg => {
+    if (msg.role === 'user') {
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+      row.innerHTML = `<div class="msg-bubble-user">
+        <div class="msg-label msg-label-user">Tú</div>
+        <div class="msg-user">${msg.content.split('\n').map(l => `<p>${escapeHtml(l)}</p>`).join('')}</div>
+      </div>`;
+      container.appendChild(row);
+    } else {
+      const row = document.createElement('div');
+      row.className = 'msg-row';
+      row.innerHTML = `<div class="msg-bubble-ai">
+        <div class="msg-label">${logoMarkSVG(16)}PRACTIS IA</div>
+        <div class="msg-ai md">${renderMarkdown(msg.content)}</div>
+      </div>`;
+      container.appendChild(row);
+    }
+  });
+  if (state.isLoading) {
+    const row = document.createElement('div');
+    row.className = 'msg-row';
+    row.innerHTML = `<div class="msg-bubble-ai">
+      <div class="msg-label">${logoMarkSVG(16)}PRACTIS IA</div>
+      <div class="loading-bubble">
+        <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+        <span class="loading-text">diagnosticando…</span>
+      </div>
+    </div>`;
+    container.appendChild(row);
+  }
+  const feed = document.getElementById('chat-feed');
+  requestAnimationFrame(() => { feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); });
+}
+
+async function callAPI(messages) {
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error('Backend error:', data);
+      return '**Error de servicio:** ' + (data.error || 'desconocido') + '\n\nIntenta de nuevo en unos segundos.';
+    }
+
+    return data.text || 'Sin respuesta. Intenta de nuevo.';
+  } catch (err) {
+    console.error('Network error:', err);
+    return '**Problema de conexión.** Verifica tu internet e intenta de nuevo.\n\n*' + (err.message || 'desconocido') + '*';
+  }
+}
+
+async function startConversation(text) {
+  if (!text.trim()) return;
+  state.messages = [{ role: 'user', content: text.trim() }];
+  state.isLoading = true;
+  showScreen('chat');
+  renderMessages();
+  const aiText = await callAPI(state.messages);
+  state.messages.push({ role: 'assistant', content: aiText });
+  state.isLoading = false;
+  renderMessages();
+  focusChatInput();
+}
+
+async function sendMessage(text) {
+  if (!text.trim() || state.isLoading) return;
+  state.messages.push({ role: 'user', content: text.trim() });
+  state.isLoading = true;
+  renderMessages();
+  document.getElementById('chat-input').value = '';
+  autoResizeChatInput();
+  updateChatSubmitState();
+  const aiText = await callAPI(state.messages);
+  state.messages.push({ role: 'assistant', content: aiText });
+  state.isLoading = false;
+  renderMessages();
+  focusChatInput();
+}
+
+function resetConversation() {
+  if (state.messages.length > 0) {
+    if (!confirm('¿Iniciar nueva sesión? Se perderá la conversación actual.')) return;
+  }
+  state.messages = [];
+  state.isLoading = false;
+  document.getElementById('welcome-input').value = '';
+  document.getElementById('chat-input').value = '';
+  updateWelcomeSubmitState();
+  updateChatSubmitState();
+  showScreen('welcome');
+}
+
+function showScreen(name) {
+  document.getElementById('welcome-screen').classList.toggle('active', name === 'welcome');
+  document.getElementById('chat-screen').classList.toggle('active', name === 'chat');
+  window.scrollTo(0, 0);
+}
+
+function updateWelcomeSubmitState() {
+  document.getElementById('welcome-submit').disabled = !document.getElementById('welcome-input').value.trim();
+}
+function updateChatSubmitState() {
+  const input = document.getElementById('chat-input');
+  document.getElementById('chat-submit').disabled = !input.value.trim() || state.isLoading;
+}
+function autoResizeChatInput() {
+  const input = document.getElementById('chat-input');
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 200) + 'px';
+}
+function focusChatInput() {
+  const input = document.getElementById('chat-input');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+
+function init() {
+  renderStarters();
+
+  const welcomeInput = document.getElementById('welcome-input');
+  welcomeInput.addEventListener('input', updateWelcomeSubmitState);
+  welcomeInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault();
+      if (welcomeInput.value.trim()) startConversation(welcomeInput.value);
+    }
+  });
+  document.getElementById('welcome-submit').addEventListener('click', () => {
+    if (welcomeInput.value.trim()) startConversation(welcomeInput.value);
+  });
+
+  const chatInput = document.getElementById('chat-input');
+  chatInput.addEventListener('input', () => { autoResizeChatInput(); updateChatSubmitState(); });
+  chatInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault();
+      if (chatInput.value.trim() && !state.isLoading) sendMessage(chatInput.value);
+    }
+  });
+  document.getElementById('chat-submit').addEventListener('click', () => {
+    if (chatInput.value.trim() && !state.isLoading) sendMessage(chatInput.value);
+  });
+
+  document.getElementById('reset-btn').addEventListener('click', resetConversation);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
