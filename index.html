@@ -202,6 +202,32 @@
 </style>
 </head>
 <body>
+  <!-- ===== CANDADO PRACTIS ===== -->
+<div id="practis-lock" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0a2018,#0D2B1F);font-family:system-ui,sans-serif;padding:24px">
+  <div style="max-width:360px;width:100%;text-align:center;color:#FAFAF7">
+    <h2 style="font-family:Georgia,serif;color:#E8C97A;font-weight:600;margin-bottom:8px">PRACTIS</h2>
+    <p style="color:rgba(250,250,247,.7);font-size:14px;margin-bottom:18px">Acceso solo para miembros. Escribe tu clave.</p>
+    <input id="practis-code" type="password" placeholder="Tu clave" style="width:100%;padding:13px;border-radius:10px;border:1px solid rgba(201,168,76,.4);background:rgba(0,0,0,.2);color:#FAFAF7;font-size:16px;text-align:center">
+    <button id="practis-enter" style="width:100%;margin-top:12px;padding:13px;border:none;border-radius:10px;background:linear-gradient(180deg,#E8C97A,#C9A84C);color:#1a1206;font-weight:700;font-size:15px;cursor:pointer">Entrar</button>
+    <p id="practis-err" style="color:#E8C97A;font-size:13px;margin-top:10px;min-height:16px"></p>
+  </div>
+</div>
+<script>
+(function(){
+  var CLAVE = "PRACTIS2026";   // <-- cambia esto por tu clave secreta
+  var lock = document.getElementById('practis-lock');
+  function abrir(){ lock.style.display='none'; }
+  if(localStorage.getItem('practis_ok')==='1'){ abrir(); }
+  function check(){
+    if(document.getElementById('practis-code').value === CLAVE){
+      localStorage.setItem('practis_ok','1'); abrir();
+    } else { document.getElementById('practis-err').textContent='Clave incorrecta.'; }
+  }
+  document.getElementById('practis-enter').onclick = check;
+  document.getElementById('practis-code').addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
+})();
+</script>
+<!-- ===== FIN CANDADO ===== -->
 
 <div class="gold-bar"></div>
 
