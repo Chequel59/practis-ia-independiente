@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pon tu reto de hoy · PRACTIS</title>
+<meta name="description" content="Escribe el reto más difícil de tu negocio hoy y mira cómo se resuelve, ahora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0D2B1F; --green2:#1A4030; --green3:#0a2018;
+  --gold:#C9A84C; --gold2:#E8C97A; --gold-dim:rgba(201,168,76,.32);
+  --cream:#FAFAF7; --cream2:#F2EFE6; --muted:rgba(242,239,230,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',sans-serif;color:var(--cream);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(201,168,76,.10), transparent 60%),
+    radial-gradient(900px 500px at 90% 110%, rgba(26,64,48,.55), transparent 60%),
+    linear-gradient(160deg,var(--green3) 0%,var(--green) 45%,var(--green3) 100%);
+  background-attachment:fixed;min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:42px 22px 80px}
+.fade{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:30px}
+.emblem{width:64px;height:64px}
+.wordmark{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.42em;font-size:21px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.42em}
+.tagline{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.85}
+.rule{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2px auto}
+h1{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(26px,6vw,38px);line-height:1.16;text-align:center;color:var(--cream)}
+.sub{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(15px,3.4vw,19px);color:var(--gold2);text-align:center;margin-top:14px;font-weight:400;max-width:540px;margin-left:auto;margin-right:auto}
+.panel{margin-top:34px;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.22);border-radius:16px;padding:22px}
+label.k{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+textarea,input{width:100%;font-family:'Instrument Sans',sans-serif;font-size:16px;color:var(--cream);
+  background:rgba(0,0,0,.18);border:1px solid rgba(201,168,76,.3);border-radius:11px;padding:14px;resize:vertical}
+textarea{min-height:96px}
+textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+textarea::placeholder,input::placeholder{color:rgba(242,239,230,.4)}
+.btn{display:block;width:100%;text-align:center;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.1em;
+  font-size:15px;color:#1a1206;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  border:none;border-radius:11px;padding:15px;cursor:pointer;margin-top:14px;transition:transform .2s,box-shadow .3s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.3)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.answer{margin-top:18px;border-radius:13px;border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.06);
+  padding:18px;font-size:15.5px;color:rgba(250,250,247,.92);line-height:1.6;white-space:pre-wrap;display:none}
+.answer.show{display:block;animation:rise .5s ease forwards}
+.answer .who{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.thinking{font-family:'Fraunces',serif;font-style:italic;color:var(--gold2);font-size:15px}
+.gate{display:none;margin-top:22px;border-radius:16px;padding:26px 22px;border:1px solid var(--gold);
+  background:linear-gradient(180deg,rgba(201,168,76,.12),rgba(13,43,31,.4))}
+.gate.show{display:block;animation:rise .6s ease forwards}
+.gate h2{font-family:'Fraunces',serif;font-size:21px;color:var(--cream);text-align:center;font-weight:500;margin-bottom:8px}
+.gate p{font-size:15px;color:rgba(250,250,247,.85);text-align:center;max-width:480px;margin:0 auto}
+.gate .grnt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold2);text-align:center;margin-top:14px}
+.bullets{list-style:none;max-width:420px;margin:16px auto 0}
+.bullets li{position:relative;padding:8px 0 8px 24px;font-size:15px;color:rgba(250,250,247,.9)}
+.bullets li::before{content:"◆";position:absolute;left:0;top:8px;color:var(--gold);font-size:10px}
+.emailbox{display:none;margin-top:16px}
+.emailbox.show{display:block;animation:rise .5s ease forwards}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.foot{text-align:center;margin-top:36px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,230,.4)}
+.err{color:#E8C97A;font-size:14px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<form name="practis-demo-leads" netlify netlify-honeypot="bot-field" hidden>
+  <input type="email" name="email"><input type="text" name="reto"><input name="bot-field">
+</form>
+
+<div class="wrap">
+<header class="brand fade">
+<svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" r="47" stroke="#C9A84C" stroke-width="1.2"/>
+<circle cx="50" cy="50" r="41" stroke="#C9A84C" stroke-width=".6" opacity=".55"/>
+<g stroke="#E8C97A" stroke-width="2.4" stroke-linecap="round">
+<line x1="38" y1="34" x2="38" y2="66"/><line x1="46" y1="34" x2="46" y2="66"/>
+<line x1="54" y1="34" x2="54" y2="66"/><line x1="62" y1="34" x2="62" y2="58" transform="rotate(18 62 46)"/>
+</g>
+<line x1="32" y1="34" x2="68" y2="34" stroke="#C9A84C" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="32" y1="66" x2="56" y2="66" stroke="#C9A84C" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+<div class="wordmark">PRACTIS</div>
+<div class="rule"></div>
+<div class="tagline">Tu práctica vive · Tú la diriges</div>
+</header>
+
+<div class="fade" style="animation-delay:.1s">
+<h1>Pon el reto más difícil de tu negocio hoy</h1>
+<p class="sub">No te voy a explicar qué es PRACTIS. Mejor escríbelo y mira cómo se resuelve — ahora mismo.</p>
+</div>
+
+<section class="panel fade" style="animation-delay:.2s">
+<label class="k" for="reto">Tu reto de hoy</label>
+<textarea id="reto" placeholder="Ej: Tengo un cliente que me debe desde hace 3 meses y no sé cómo cobrarle sin perderlo. / No sé si subir mis precios. / Quiero delegar pero no sé por dónde empezar..."></textarea>
+<button class="btn" id="solve">Resolver mi reto</button>
+<div class="err" id="err"></div>
+
+<div class="answer" id="answer"><div class="who">PRACTIS</div><div id="answerText"></div></div>
+
+<div class="emailbox" id="emailbox">
+  <label class="k" for="email">¿A dónde te mando esta respuesta + un segundo reto gratis?</label>
+  <input type="email" id="email" placeholder="tu@correo.com">
+  <button class="btn ghost" id="saveEmail">Guardar y seguir</button>
+  <div class="note" id="emailNote"></div>
+</div>
+</section>
+
+<div class="gate" id="gate">
+<h2>Esto fue una probada.</h2>
+<p>Lo que acabas de ver es una mordida. Adentro de PRACTIS lo tienes todos los días, para cada decisión de tu negocio:</p>
+<ul class="bullets">
+<li>Tu acompañamiento 24/7 — entra con una duda, sal con una decisión</li>
+<li>El Círculo: colegas de tu profesión que ya pasaron por lo mismo</li>
+<li>Sesiones en vivo cada semana conmigo</li>
+</ul>
+<a class="btn" id="joinBtn" href="https://www.skool.com/practis-circulo/about" target="_blank" rel="noopener" style="margin-top:20px">Unirme a PRACTIS</a>
+<div class="grnt">Garantía de 30 días · si no te sirve, te devuelvo todo</div>
+</div>
+
+<p class="foot">PRACTIS · No te quita tiempo, te lo devuelve</p>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+const ENDPOINT   = "/api/chat";   // misma URL que usa tu IA (mismo sitio = sin CORS)
+const SKOOL_JOIN = "https://www.skool.com/practis-circulo/about";
+const FREE_RETOS = 2;             // retos gratis antes del candado de venta
+/* Empuja a tu IA a resolver rápido en la demo, sin tocar tu backend: */
+const DEMO_PREFIX = "[Estás en modo demostración de PRACTIS. Responde directo con una solución concreta y accionable hoy. Indaga lo mínimo: máximo 1 pregunta solo si es indispensable; si no, asume y resuelve. Máximo ~200 palabras, español de México, frases cortas. Cierra recordando en una línea que esto fue una probada.]\n\nMi reto: ";
+/* ================================ */
+
+let count = 0;
+const $ = id => document.getElementById(id);
+$("joinBtn").href = SKOOL_JOIN;
+
+async function streamAnswer(reto, target){
+  const res = await fetch(ENDPOINT, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ messages:[{ role:"user", content: DEMO_PREFIX + reto }] })
+  });
+  if(!res.ok || !res.body){
+    let m=""; try{ const j=await res.json(); m=j.error||""; }catch(e){}
+    throw new Error(m || "net");
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer="", full="", raw="";
+  target.textContent = "";
+  while(true){
+    const {done, value} = await reader.read();
+    if(done) break;
+    const chunk = decoder.decode(value, {stream:true});
+    raw += chunk; buffer += chunk;
+    let nl;
+    while((nl = buffer.indexOf("\n")) >= 0){
+      const line = buffer.slice(0, nl).trim();
+      buffer = buffer.slice(nl+1);
+      if(!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if(!data || data === "[DONE]") continue;
+      try{
+        const o = JSON.parse(data);
+        const t = (o.delta && o.delta.text) ? o.delta.text : "";
+        if(t){ full += t; target.textContent = full; }
+      }catch(e){ /* línea no-JSON, se ignora */ }
+    }
+  }
+  // Fallback: si no era SSE (respuesta JSON o texto plano), intenta extraer el texto
+  if(!full.trim()){
+    try{
+      const j = JSON.parse(raw);
+      if(j.content && Array.isArray(j.content)) full = j.content.map(b => b.text || "").join("");
+      else full = (typeof j === "string") ? j : (j.text || j.completion || j.message || j.error || raw);
+    }catch(e){ full = raw; }
+    target.textContent = full.trim();
+  }
+  return full;
+}
+
+async function solve(){
+  const reto = $("reto").value.trim();
+  $("err").textContent = "";
+  if(reto.length < 8){ $("err").textContent = "Cuéntame un poco más de tu reto para poder ayudarte."; return; }
+  $("solve").disabled = true; $("solve").textContent = "Resolviendo...";
+  $("answer").classList.add("show");
+  $("answerText").innerHTML = '<span class="thinking">Pensando tu caso...</span>';
+
+  try{
+    await streamAnswer(reto, $("answerText"));
+  }catch(e){
+    $("answerText").textContent = "No pude conectar con el servicio en este momento. Intenta de nuevo en un momento.";
+  }
+
+  count++;
+  $("solve").disabled = false; $("solve").textContent = "Resolver otro reto";
+  $("reto").value = "";
+  if(count === 1){ $("emailbox").classList.add("show"); }
+  if(count >= FREE_RETOS){
+    $("solve").style.display = "none";
+    $("gate").classList.add("show");
+    setTimeout(()=>$("gate").scrollIntoView({behavior:"smooth", block:"center"}), 200);
+  }
+}
+
+async function saveEmail(){
+  const email = $("email").value.trim();
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ $("emailNote").textContent = "Pon un correo válido."; return; }
+  try{
+    await fetch("/", { method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body: new URLSearchParams({ "form-name":"practis-demo-leads", email, reto:"(demo)" }).toString() });
+  }catch(e){}
+  $("emailNote").textContent = "Listo. Tira tu siguiente reto cuando quieras.";
+  $("saveEmail").style.display = "none"; $("email").disabled = true;
+}
+
+$("solve").addEventListener("click", solve);
+$("saveEmail").addEventListener("click", saveEmail);
+</script>
+</body></html>
