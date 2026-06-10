@@ -2,9 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRACTIS">
 <title>Pon tu reto de hoy · PRACTIS</title>
-<meta name="description" content="Escribe el reto más difícil de tu negocio hoy y mira cómo se resuelve, ahora.">
+<meta name="description" content="Escribe el reto más difícil de tu negocio hoy y deja que tu asesor trabaje tu caso, ahora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -36,12 +40,23 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .tagline{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.85}
 .rule{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2px auto}
 h1{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(26px,6vw,38px);line-height:1.16;text-align:center;color:var(--cream)}
-.sub{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(15px,3.4vw,19px);color:var(--gold2);text-align:center;margin-top:14px;font-weight:400;max-width:540px;margin-left:auto;margin-right:auto}
-.panel{margin-top:34px;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.22);border-radius:16px;padding:22px}
+.sub{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(15px,3.4vw,19px);color:var(--gold2);text-align:center;margin-top:14px;font-weight:400;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* THREAD */
+.thread{margin-top:30px;display:flex;flex-direction:column;gap:13px}
+.msg{max-width:90%;padding:14px 16px;border-radius:15px;font-size:15.5px;line-height:1.62;white-space:pre-wrap;animation:rise .4s ease forwards}
+.msg.user{align-self:flex-end;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.25);color:rgba(250,250,247,.93);border-bottom-left-radius:5px}
+.msg .who{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:7px;color:var(--gold);opacity:.9}
+.msg.user .who{color:#5a4410}
+.thinking{font-family:'Fraunces',serif;font-style:italic;color:var(--gold2)}
+
+/* INPUT */
+.panel{margin-top:18px;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.22);border-radius:16px;padding:20px}
 label.k{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 textarea,input{width:100%;font-family:'Instrument Sans',sans-serif;font-size:16px;color:var(--cream);
   background:rgba(0,0,0,.18);border:1px solid rgba(201,168,76,.3);border-radius:11px;padding:14px;resize:vertical}
-textarea{min-height:96px}
+textarea{min-height:90px}
 textarea:focus,input:focus{outline:none;border-color:var(--gold)}
 textarea::placeholder,input::placeholder{color:rgba(242,239,230,.4)}
 .btn{display:block;width:100%;text-align:center;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.1em;
@@ -50,25 +65,23 @@ textarea::placeholder,input::placeholder{color:rgba(242,239,230,.4)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.3)}
 .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
-.answer{margin-top:18px;border-radius:13px;border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.06);
-  padding:18px;font-size:15.5px;color:rgba(250,250,247,.92);line-height:1.6;white-space:pre-wrap;display:none}
-.answer.show{display:block;animation:rise .5s ease forwards}
-.answer .who{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.thinking{font-family:'Fraunces',serif;font-style:italic;color:var(--gold2);font-size:15px}
-.gate{display:none;margin-top:22px;border-radius:16px;padding:26px 22px;border:1px solid var(--gold);
-  background:linear-gradient(180deg,rgba(201,168,76,.12),rgba(13,43,31,.4))}
-.gate.show{display:block;animation:rise .6s ease forwards}
-.gate h2{font-family:'Fraunces',serif;font-size:21px;color:var(--cream);text-align:center;font-weight:500;margin-bottom:8px}
-.gate p{font-size:15px;color:rgba(250,250,247,.85);text-align:center;max-width:480px;margin:0 auto}
-.gate .grnt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold2);text-align:center;margin-top:14px}
-.bullets{list-style:none;max-width:420px;margin:16px auto 0}
-.bullets li{position:relative;padding:8px 0 8px 24px;font-size:15px;color:rgba(250,250,247,.9)}
-.bullets li::before{content:"◆";position:absolute;left:0;top:8px;color:var(--gold);font-size:10px}
+.turns{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--muted);text-align:right;margin-top:10px}
 .emailbox{display:none;margin-top:16px}
 .emailbox.show{display:block;animation:rise .5s ease forwards}
 .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
-.foot{text-align:center;margin-top:36px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,230,.4)}
 .err{color:#E8C97A;font-size:14px;margin-top:10px;text-align:center}
+
+/* GATE */
+.gate{display:none;margin-top:24px;border-radius:16px;padding:28px 22px;border:1px solid var(--gold);
+  background:linear-gradient(180deg,rgba(201,168,76,.12),rgba(13,43,31,.4))}
+.gate.show{display:block;animation:rise .6s ease forwards}
+.gate h2{font-family:'Fraunces',serif;font-size:22px;color:var(--cream);text-align:center;font-weight:500;margin-bottom:10px}
+.gate p{font-size:15px;color:rgba(250,250,247,.86);text-align:center;max-width:500px;margin:0 auto}
+.gate .grnt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold2);text-align:center;margin-top:14px}
+.bullets{list-style:none;max-width:430px;margin:18px auto 0}
+.bullets li{position:relative;padding:8px 0 8px 24px;font-size:15px;color:rgba(250,250,247,.9)}
+.bullets li::before{content:"\25C6";position:absolute;left:0;top:8px;color:var(--gold);font-size:10px}
+.foot{text-align:center;margin-top:36px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,230,.4)}
 </style>
 </head>
 <body>
@@ -95,34 +108,35 @@ textarea::placeholder,input::placeholder{color:rgba(242,239,230,.4)}
 
 <div class="fade" style="animation-delay:.1s">
 <h1>Pon el reto más difícil de tu negocio hoy</h1>
-<p class="sub">No te voy a explicar qué es PRACTIS. Mejor escríbelo y mira cómo se resuelve — ahora mismo.</p>
+<p class="sub">No te voy a explicar qué es PRACTIS. Cuéntame tu reto y deja que tu asesor trabaje tu caso, ahora mismo.</p>
 </div>
 
-<section class="panel fade" style="animation-delay:.2s">
+<div class="thread fade" id="thread" style="animation-delay:.2s"></div>
+
+<section class="panel fade" id="inputwrap" style="animation-delay:.2s">
 <label class="k" for="reto">Tu reto de hoy</label>
 <textarea id="reto" placeholder="Ej: Tengo un cliente que me debe desde hace 3 meses y no sé cómo cobrarle sin perderlo. / No sé si subir mis precios. / Quiero delegar pero no sé por dónde empezar..."></textarea>
-<button class="btn" id="solve">Resolver mi reto</button>
+<button class="btn" id="send">Resolver mi reto</button>
+<div class="turns" id="turns"></div>
 <div class="err" id="err"></div>
 
-<div class="answer" id="answer"><div class="who">PRACTIS</div><div id="answerText"></div></div>
-
 <div class="emailbox" id="emailbox">
-  <label class="k" for="email">¿A dónde te mando esta respuesta + un segundo reto gratis?</label>
+  <label class="k" for="email">¿Seguimos en contacto? Déjame tu correo</label>
   <input type="email" id="email" placeholder="tu@correo.com">
-  <button class="btn ghost" id="saveEmail">Guardar y seguir</button>
+  <button class="btn ghost" id="saveEmail">Guardar</button>
   <div class="note" id="emailNote"></div>
 </div>
 </section>
 
 <div class="gate" id="gate">
-<h2>Esto fue una probada.</h2>
-<p>Lo que acabas de ver es una mordida. Adentro de PRACTIS lo tienes todos los días, para cada decisión de tu negocio:</p>
+<h2>Esto fue solo una prueba de PRACTIS</h2>
+<p>Acabas de ver una probada. Adentro tienes a tu asesor para cada decisión de tu negocio, todos los días. Si quieres ver todo su potencial, entra e incorpórate.</p>
 <ul class="bullets">
 <li>Tu acompañamiento 24/7 — entra con una duda, sal con una decisión</li>
 <li>El Círculo: colegas de tu profesión que ya pasaron por lo mismo</li>
 <li>Sesiones en vivo cada semana conmigo</li>
 </ul>
-<a class="btn" id="joinBtn" href="https://www.skool.com/practis-circulo/about" target="_blank" rel="noopener" style="margin-top:20px">Unirme a PRACTIS</a>
+<a class="btn" id="joinBtn" href="https://www.skool.com/practis-circulo/about" target="_blank" rel="noopener" style="margin-top:20px">Quiero entrar a PRACTIS</a>
 <div class="grnt">Garantía de 30 días · si no te sirve, te devuelvo todo</div>
 </div>
 
@@ -133,19 +147,43 @@ textarea::placeholder,input::placeholder{color:rgba(242,239,230,.4)}
 /* ============ CONFIG ============ */
 const ENDPOINT   = "/api/chat";   // misma URL que usa tu IA (mismo sitio = sin CORS)
 const SKOOL_JOIN = "https://www.skool.com/practis-circulo/about";
-const FREE_RETOS = 2;             // retos gratis antes del candado de venta
-/* Empuja a tu IA a resolver rápido en la demo, sin tocar tu backend: */
-const DEMO_PREFIX = "[Estás en modo demostración de PRACTIS. Responde directo con una solución concreta y accionable hoy. Indaga lo mínimo: máximo 1 pregunta solo si es indispensable; si no, asume y resuelve. Máximo ~200 palabras, español de México, frases cortas. Cierra recordando en una línea que esto fue una probada.]\n\nMi reto: ";
+const FREE_TURNS = 5;             // intercambios gratis antes del candado de venta (puedes subir/bajar a 4-6)
+
+/* Steering del demo, sin tocar el backend. El usuario NUNCA ve esto. */
+const NORMAL_STEER = "[Demo de PRACTIS. Actúas como el asesor de cabecera del usuario: un profesionista independiente o pequeño empresario que NO conoce PRACTIS. En CADA respuesta: 1) da de inmediato valor concreto y accionable sobre su caso, en los terminos de su profesion o giro; 2) frases cortas, espanol de Mexico, 110-170 palabras; 3) suena como un asesor humano, nunca menciones que eres IA ni hables de 'el sistema' o 'la plataforma'; 4) NO intentes cerrar venta. Termina SIEMPRE con UNA sola pregunta filosa que profundice su caso y lo invite a seguir. Mensaje del usuario:]\n\n";
+const FINAL_STEER  = "[Demo de PRACTIS. Esta es la ultima respuesta de la prueba. Da tu mejor recomendacion accionable sobre su caso (frases cortas, espanol de Mexico, 130-190 palabras) y NO hagas mas preguntas. Remata en una linea diciendo que esto fue apenas una probada de lo que harias con el todos los dias. Mensaje del usuario:]\n\n";
 /* ================================ */
 
-let count = 0;
+let userCount = 0;
+const apiMessages = [];
 const $ = id => document.getElementById(id);
 $("joinBtn").href = SKOOL_JOIN;
+updateTurns();
 
-async function streamAnswer(reto, target){
+function updateTurns(){
+  const left = FREE_TURNS - userCount;
+  $("turns").textContent = userCount === 0 ? "" : (left > 0 ? "Te quedan " + left + " de " + FREE_TURNS + " en esta prueba" : "");
+}
+
+function addMsg(role, text){
+  const wrap = document.createElement("div");
+  wrap.className = "msg " + role;
+  const who = document.createElement("div");
+  who.className = "who";
+  who.textContent = role === "user" ? "Tú" : "PRACTIS";
+  const body = document.createElement("div");
+  body.className = "mtext";
+  body.textContent = text || "";
+  wrap.appendChild(who); wrap.appendChild(body);
+  $("thread").appendChild(wrap);
+  wrap.scrollIntoView({behavior:"smooth", block:"end"});
+  return body;
+}
+
+async function streamAnswer(messages, target){
   const res = await fetch(ENDPOINT, {
     method:"POST", headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({ messages:[{ role:"user", content: DEMO_PREFIX + reto }] })
+    body: JSON.stringify({ messages })
   });
   if(!res.ok || !res.body){
     let m=""; try{ const j=await res.json(); m=j.error||""; }catch(e){}
@@ -170,11 +208,10 @@ async function streamAnswer(reto, target){
       try{
         const o = JSON.parse(data);
         const t = (o.delta && o.delta.text) ? o.delta.text : "";
-        if(t){ full += t; target.textContent = full; }
+        if(t){ full += t; target.textContent = full; target.scrollIntoView({behavior:"smooth", block:"end"}); }
       }catch(e){ /* línea no-JSON, se ignora */ }
     }
   }
-  // Fallback: si no era SSE (respuesta JSON o texto plano), intenta extraer el texto
   if(!full.trim()){
     try{
       const j = JSON.parse(raw);
@@ -186,28 +223,50 @@ async function streamAnswer(reto, target){
   return full;
 }
 
-async function solve(){
-  const reto = $("reto").value.trim();
+async function send(){
+  const text = $("reto").value.trim();
   $("err").textContent = "";
-  if(reto.length < 8){ $("err").textContent = "Cuéntame un poco más de tu reto para poder ayudarte."; return; }
-  $("solve").disabled = true; $("solve").textContent = "Resolviendo...";
-  $("answer").classList.add("show");
-  $("answerText").innerHTML = '<span class="thinking">Pensando tu caso...</span>';
+  if(text.length < 6){ $("err").textContent = "Cuéntame un poco más para poder ayudarte."; return; }
 
+  $("send").disabled = true;
+  const prevLabel = $("send").textContent;
+  $("send").textContent = "Pensando...";
+
+  addMsg("user", text);
+  $("reto").value = "";
+
+  const isLast = (userCount === FREE_TURNS - 1);
+  const steer = isLast ? FINAL_STEER : NORMAL_STEER;
+  apiMessages.push({ role:"user", content: steer + text });
+
+  const botEl = addMsg("bot", "");
+  botEl.innerHTML = '<span class="thinking">Pensando tu caso...</span>';
+
+  let full = "";
   try{
-    await streamAnswer(reto, $("answerText"));
+    full = await streamAnswer(apiMessages, botEl);
   }catch(e){
-    $("answerText").textContent = "No pude conectar con el servicio en este momento. Intenta de nuevo en un momento.";
+    botEl.textContent = "No pude conectar en este momento. Intenta de nuevo en un momento.";
+    apiMessages.pop(); // permite reintentar limpio
+    $("send").disabled = false; $("send").textContent = prevLabel;
+    return;
+  }
+  apiMessages.push({ role:"assistant", content: full });
+  userCount++;
+  updateTurns();
+
+  if(userCount === 1){
+    $("emailbox").classList.add("show");
+    $("reto").placeholder = "Escríbele a tu asesor...";
   }
 
-  count++;
-  $("solve").disabled = false; $("solve").textContent = "Resolver otro reto";
-  $("reto").value = "";
-  if(count === 1){ $("emailbox").classList.add("show"); }
-  if(count >= FREE_RETOS){
-    $("solve").style.display = "none";
+  if(userCount >= FREE_TURNS){
+    $("inputwrap").style.display = "none";
     $("gate").classList.add("show");
-    setTimeout(()=>$("gate").scrollIntoView({behavior:"smooth", block:"center"}), 200);
+    setTimeout(()=>$("gate").scrollIntoView({behavior:"smooth", block:"center"}), 250);
+  }else{
+    $("send").disabled = false;
+    $("send").textContent = "Enviar";
   }
 }
 
@@ -218,11 +277,11 @@ async function saveEmail(){
     await fetch("/", { method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
       body: new URLSearchParams({ "form-name":"practis-demo-leads", email, reto:"(demo)" }).toString() });
   }catch(e){}
-  $("emailNote").textContent = "Listo. Tira tu siguiente reto cuando quieras.";
+  $("emailNote").textContent = "Listo, quedamos en contacto.";
   $("saveEmail").style.display = "none"; $("email").disabled = true;
 }
 
-$("solve").addEventListener("click", solve);
+$("send").addEventListener("click", send);
 $("saveEmail").addEventListener("click", saveEmail);
 </script>
 </body></html>
