@@ -494,7 +494,8 @@ let contenidoSemanal = null; // el bloque de la semana vigente ya elegido
 // Detecta el vertical del usuario a partir de su profesión/negocio.
 function matchVertical(exp) {
   const t = (((exp.identidad && exp.identidad.profesion) || '') + ' ' + ((exp.identidad && exp.identidad.tipoNegocio) || '')).toLowerCase();
-  if (/m[eé]dic|dent|odont|nutri|psic|doctor|cl[ií]nic|consultor|salud|fisio|veterin/.test(t)) return 'medicos';
+  if (/m[eé]dic|dent|odont|nutri|psic[oó]l|doctor|cl[ií]nic|consultorio|salud|fisio|veterin|terapeut/.test(t)) return 'medicos';
+  if (/ferret|tienda|comercio|abarrote|boutique|restaur|caf[eé]|negocio|taller|mec[aá]nic|refacci|papeler|farmacia|miscel|mueble|zapat|ropa|mostrador|panader|tortiller|carnicer|verduler|est[eé]tic|barber|sal[oó]n|lavander|florer|jugueter|licorer|vinater|oficio|local/.test(t)) return 'comercio';
   return 'general';
 }
 

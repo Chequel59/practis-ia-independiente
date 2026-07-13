@@ -1,5 +1,5 @@
 {
-  "_lee_esto": "ENFOQUE DE LA SEMANA de PRACTIS. Cada objeto en 'semanas' cubre un rango de fechas (desde/hasta, formato AAAA-MM-DD). El sistema elige solo la semana cuyo rango contiene la fecha de hoy; si ninguna coincide, usa la ultima que ya empezo. Para agregar mas semanas, copia un bloque y cambia las fechas y los textos. 'general' aplica a cualquier giro; 'medicos' es la version para consultorios/medicos. Puedes agregar mas verticales (ej. 'abogados', 'restaurantes') con la misma estructura.",
+  "_lee_esto": "ENFOQUE DE LA SEMANA de PRACTIS. Cada objeto en 'semanas' cubre un rango de fechas (desde/hasta, formato AAAA-MM-DD). El sistema elige solo la semana cuyo rango contiene la fecha de hoy; si ninguna coincide, usa la ultima que ya empezo. Para agregar mas semanas, copia un bloque y cambia las fechas y los textos. 'general' aplica a cualquier giro; 'medicos' es para consultorios/medicos; 'comercio' es para empresas pequenas, tiendas, ferreterias, restaurantes, talleres y servicios locales. Puedes agregar mas verticales (ej. 'abogados', 'arquitectos') con la misma estructura.",
   "semanas": [
     {
       "desde": "2026-07-13",
@@ -15,6 +15,12 @@
         "enfoque": "Tu agenda es tu activo. Esta semana mide tu ocupación real: de los espacios que tuviste disponibles, cuántos se llenaron. Ese porcentaje es el número que vamos a subir mes con mes.",
         "accion": "Cuenta cuántos espacios de consulta tuviste esta semana y cuántos se ocuparon; dile a PRACTIS tu % de ocupación.",
         "tiempo": "15 minutos"
+      },
+      "comercio": {
+        "titulo": "Conoce tu ticket y tu tráfico",
+        "enfoque": "En un negocio de mostrador, dos números lo deciden todo: cuánta gente entra y cuánto deja cada una. Esta semana los mides para saber de dónde vas a crecer.",
+        "accion": "Cuenta cuántos clientes te compraron esta semana y saca tu ticket promedio (ventas ÷ número de tickets).",
+        "tiempo": "20 minutos"
       }
     },
     {
@@ -31,6 +37,12 @@
         "enfoque": "Muchos pacientes no vuelven no porque estén molestos, sino porque nadie los invitó. Un recordatorio de revisión o seguimiento reactiva tu agenda sin gastar en publicidad.",
         "accion": "Identifica 10 pacientes sin cita hace 6+ meses y mándales un recordatorio de revisión o seguimiento.",
         "tiempo": "45 minutos"
+      },
+      "comercio": {
+        "titulo": "Haz que vuelvan más seguido",
+        "enfoque": "En el comercio, la ganancia está en la recompra. Un cliente que te visita cada semana en vez de cada mes vale por cuatro. Esta semana le das una razón concreta para regresar.",
+        "accion": "Crea una promo o recordatorio para que tus clientes frecuentes vuelvan antes ('vuelve esta semana y…').",
+        "tiempo": "30 minutos"
       }
     },
     {
@@ -46,6 +58,12 @@
         "titulo": "De consulta suelta a paquete de seguimiento",
         "enfoque": "Una consulta aislada vale menos —para ti y para el paciente— que un plan de seguimiento. El paquete mejora el resultado clínico y estabiliza tu ingreso.",
         "accion": "Arma un paquete de seguimiento o un estudio complementario para ofrecer en tus próximas consultas.",
+        "tiempo": "30 minutos"
+      },
+      "comercio": {
+        "titulo": "Sube el ticket en el mostrador",
+        "enfoque": "La venta más fácil es la que ya tienes enfrente. Un producto complementario ofrecido en el momento correcto sube tu ticket sin costo de atraer a nadie.",
+        "accion": "Define 2 productos para ofrecer como complemento ('¿le agrego…?') y entrena con eso a quien atiende el mostrador.",
         "tiempo": "30 minutos"
       }
     },
@@ -63,6 +81,12 @@
         "enfoque": "El paciente satisfecho recomienda si se lo facilitas. Una reseña o un referido bien pedido llena agenda con pacientes que ya llegan con confianza.",
         "accion": "Pide a 5 pacientes satisfechos una reseña en línea o que te refieran a un familiar o amigo.",
         "tiempo": "30 minutos"
+      },
+      "comercio": {
+        "titulo": "Que tu zona te recomiende",
+        "enfoque": "Un negocio local vive de su reputación de barrio. Las reseñas y el boca en boca te traen clientes que llegan decididos a comprar.",
+        "accion": "Pide a 5 clientes de confianza una reseña en Google o Facebook y coloca un letrero que la invite.",
+        "tiempo": "30 minutos"
       }
     },
     {
@@ -79,6 +103,12 @@
         "enfoque": "El no-show es el agujero silencioso de tu agenda. Un recordatorio la víspera recupera espacios que hoy pierdes sin darte cuenta.",
         "accion": "Manda recordatorio por WhatsApp la tarde anterior a cada cita del día siguiente.",
         "tiempo": "10 minutos al día"
+      },
+      "comercio": {
+        "titulo": "No pierdas venta por falta de producto",
+        "enfoque": "Cada vez que un cliente pide algo que no tienes, se va con la competencia. Controlar tus productos estrella evita esa fuga silenciosa de ventas.",
+        "accion": "Lista tus 10 productos más vendidos y revisa que NUNCA te falten; define su punto de reorden.",
+        "tiempo": "30 minutos"
       }
     },
     {
@@ -95,6 +125,12 @@
         "enfoque": "Confirmar citas y contestar mensajes no requiere tu título. Delegarlo te devuelve tiempo clínico y de descanso, y ese es el primer paso hacia la clínica con asociados.",
         "accion": "Delega la confirmación de citas y el primer contacto a recepción o a una herramienta de mensajería.",
         "tiempo": "1 hora para dejarlo montado"
+      },
+      "comercio": {
+        "titulo": "Suelta el mostrador: delega una tarea",
+        "enfoque": "Si el negocio se detiene cuando tú no estás, no tienes un negocio, tienes un empleo. Delegar una tarea es el primer paso para que camine sin ti.",
+        "accion": "Identifica una tarea (caja, acomodo, pedidos) que puedas dejar en manos de alguien de confianza, y déjala delegada.",
+        "tiempo": "1 hora para dejarla montada"
       }
     }
   ]
