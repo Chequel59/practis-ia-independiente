@@ -130,6 +130,16 @@
   .disclaimer p { font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.65; color: var(--olive); max-width: 720px; }
   .disclaimer-footer { margin-top: 20px; font-family: var(--font-sans); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--olive-deep); text-transform: uppercase; }
 
+  .welcome-back-card { background: var(--bg-elev); border: 1px solid var(--gold); border-left: 3px solid var(--gold); border-radius: 2px; padding: 24px 28px; margin-bottom: 48px; }
+  .wb-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--cream); line-height: 1.1; margin-top: 6px; }
+  .wb-commit { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.55; color: var(--cream-soft); margin-top: 12px; }
+  .wb-commit em { font-style: italic; color: var(--gold-bright); }
+  .wb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 22px; }
+  .btn-wb { padding: 12px 24px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; text-transform: uppercase; }
+  .btn-wb:hover { background: var(--gold-bright); }
+  .btn-wb-reset { font-family: var(--font-sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--olive); text-transform: uppercase; transition: color 0.2s; }
+  .btn-wb-reset:hover { color: var(--gold); }
+
   .chat-feed { flex: 1; overflow-y: auto; }
   .chat-messages { max-width: 960px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 24px; }
   @media (min-width: 1024px) { .chat-messages { padding: 32px 32px; } }
@@ -254,6 +264,8 @@
 
     <div class="container">
 
+      <div id="welcome-back"></div>
+
       <section class="hero">
         <div>
           <div class="eyebrow">Un asesor — no un chatbot</div>
@@ -261,6 +273,7 @@
         </div>
         <div class="hero-sub-col">
           <p class="hero-sub">Para profesionistas independientes y dueños de pequeñas empresas que ya pasaron de <em>"cómo arranco"</em> a <em>"cómo crezco sin morir en el intento"</em>.</p>
+          <p class="hero-sub">Construye contigo una <strong>estrategia integral</strong> del negocio, te <strong>enfoca</strong> en lo que sí mueve tus metas, te dice cuánto tiempo dedicarle — y cada <strong>miércoles</strong> revisamos tus avances en la sesión en vivo.</p>
           <p class="hero-sub">Te devuelve <strong>plan</strong>, no motivación.</p>
         </div>
       </section>
@@ -369,6 +382,137 @@ const STARTER_GROUPS = [
 ];
 
 const state = { messages: [], isLoading: false };
+
+// ═══════════════════════════════════════════════════════════════════
+// EXPEDIENTE DEL NEGOCIO — memoria persistente en el navegador
+// Guarda identidad, metas, historial de check-ins y compromiso pendiente.
+// Vive en localStorage (por dispositivo). Se le inyecta a PRACTIS en cada
+// petición para que "recuerde" entre sesiones.
+// ═══════════════════════════════════════════════════════════════════
+const EXP_KEY = 'practis_expediente_v1';
+const CHECKIN_PROMPT = 'Hagamos mi check-in de la semana.';
+const MEM_OPEN = '[[MEM]]';
+const MEM_CLOSE = '[[/MEM]]';
+
+function loadExpediente() {
+  try { return JSON.parse(localStorage.getItem(EXP_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveExpediente(exp) {
+  try { localStorage.setItem(EXP_KEY, JSON.stringify(exp)); } catch {}
+}
+function resetExpediente() {
+  try { localStorage.removeItem(EXP_KEY); } catch {}
+}
+function hoyISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function cleanObj(o) {
+  const out = {};
+  Object.keys(o || {}).forEach(k => {
+    const v = o[k];
+    if (v !== null && v !== undefined && String(v).trim() !== '') out[k] = v;
+  });
+  return out;
+}
+
+// Mezcla un "parche" (lo que PRACTIS aprendió este turno) en el expediente.
+function mergeExpediente(patch) {
+  if (!patch || typeof patch !== 'object') return;
+  const exp = loadExpediente();
+  if (!exp.identidad) exp.identidad = {};
+  if (!exp.metas) exp.metas = {};
+  if (!Array.isArray(exp.historial)) exp.historial = [];
+  if (patch.identidad) Object.assign(exp.identidad, cleanObj(patch.identidad));
+  if (patch.metas) Object.assign(exp.metas, cleanObj(patch.metas));
+  if (patch.compromiso && String(patch.compromiso).trim()) exp.compromiso = String(patch.compromiso).trim();
+  if (patch.checkin && typeof patch.checkin === 'object') {
+    const ci = cleanObj(patch.checkin);
+    if (Object.keys(ci).length) {
+      ci.fecha = hoyISO();
+      exp.historial.push(ci);
+      if (exp.historial.length > 12) exp.historial = exp.historial.slice(-12);
+    }
+  }
+  exp.ultimaVisita = hoyISO();
+  saveExpediente(exp);
+}
+
+// Arma el texto de memoria que se manda al backend (incluye fecha de hoy).
+function buildMemoria() {
+  const exp = loadExpediente();
+  const lines = ['CONTEXTO DE SISTEMA — Fecha de hoy: ' + hoyISO() + '.'];
+  const id = exp.identidad || {};
+  if (id.nombre || id.profesion || id.tipoNegocio || id.clientes) {
+    lines.push('');
+    lines.push('MEMORIA DEL USUARIO (de sesiones anteriores — trátala como cierta; NO vuelvas a preguntar lo que ya está aquí):');
+    if (id.nombre) lines.push('- Nombre: ' + id.nombre);
+    if (id.profesion) lines.push('- Profesión / giro: ' + id.profesion);
+    if (id.tipoNegocio) lines.push('- Tipo de negocio: ' + id.tipoNegocio);
+    if (id.clientes) lines.push('- Clientes: ' + id.clientes);
+    const m = exp.metas || {};
+    const metaTxt = [m.ventas ? ('ventas ' + m.ventas) : '', m.clientes ? ('clientes ' + m.clientes) : ''].filter(Boolean).join(' · ');
+    if (metaTxt) lines.push('- Metas: ' + metaTxt);
+    if (exp.compromiso) lines.push('- Compromiso pendiente de la vez pasada (retómalo antes que nada): ' + exp.compromiso);
+    if (Array.isArray(exp.historial) && exp.historial.length) {
+      lines.push('- Últimos check-ins:');
+      exp.historial.slice(-4).forEach(h => {
+        const parts = [];
+        if (h.ventas) parts.push('ventas ' + h.ventas);
+        if (h.clientes) parts.push('clientes ' + h.clientes);
+        if (h.queHizo) parts.push('hizo ' + h.queHizo);
+        if (h.aprendizaje) parts.push('aprendió ' + h.aprendizaje);
+        lines.push('  · ' + (h.fecha || '') + ' — ' + parts.join(', '));
+      });
+    }
+  }
+  return lines.join('\n');
+}
+
+// Quita el bloque [[MEM]]…[[/MEM]] del texto visible del asistente.
+function stripMem(text) {
+  const i = text.indexOf(MEM_OPEN);
+  return i === -1 ? text : text.slice(0, i).replace(/\s+$/, '');
+}
+// Extrae y parsea el parche JSON del bloque [[MEM]]…[[/MEM]] (o null).
+function extractMemPatch(text) {
+  const i = text.indexOf(MEM_OPEN);
+  if (i === -1) return null;
+  let json = text.slice(i + MEM_OPEN.length);
+  const j = json.indexOf(MEM_CLOSE);
+  if (j !== -1) json = json.slice(0, j);
+  try { return JSON.parse(json.trim()); } catch { return null; }
+}
+
+// Pinta la tarjeta de "bienvenido de vuelta" si ya hay memoria con nombre.
+function renderWelcomeBack() {
+  const el = document.getElementById('welcome-back');
+  if (!el) return;
+  const exp = loadExpediente();
+  const nombre = exp.identidad && exp.identidad.nombre;
+  if (!nombre) { el.innerHTML = ''; return; }
+  const comp = exp.compromiso
+    ? `<p class="wb-commit">La vez pasada te comprometiste a: <em>${escapeHtml(exp.compromiso)}</em></p>`
+    : '';
+  el.innerHTML = `
+    <div class="welcome-back-card">
+      <div class="eyebrow eyebrow-bright">Bienvenido de vuelta</div>
+      <h2 class="wb-title">Hola de nuevo, ${escapeHtml(nombre)}.</h2>
+      ${comp}
+      <div class="wb-actions">
+        <button id="wb-checkin" class="btn-wb"><span>Hacer mi check-in de la semana</span><span>→</span></button>
+        <button id="wb-reset" class="btn-wb-reset">Borrar mi memoria</button>
+      </div>
+    </div>`;
+  document.getElementById('wb-checkin').addEventListener('click', () => startConversation(CHECKIN_PROMPT));
+  document.getElementById('wb-reset').addEventListener('click', () => {
+    if (confirm('¿Borrar la memoria de PRACTIS en este dispositivo? Se perderán tus metas e historial guardados.')) {
+      resetExpediente();
+      renderWelcomeBack();
+    }
+  });
+}
 
 function renderStarters() {
   const container = document.getElementById('starters-container');
@@ -503,7 +647,7 @@ async function callAPIStream(messages, onChunk) {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, memoria: buildMemoria() }),
     });
 
     if (!response.ok || !response.body) {
@@ -557,29 +701,33 @@ async function runStream(messagesToSend) {
   const feed = document.getElementById('chat-feed');
 
   const result = await callAPIStream(messagesToSend, (partialText) => {
+    // stripMem oculta el bloque de guardado [[MEM]]…[[/MEM]] para que el
+    // usuario NUNCA lo vea; guardamos ya limpio en el historial.
+    const display = stripMem(partialText);
     if (!assistantAdded) {
       // Primer token: quita los dots, agrega el globo del asistente
       state.isLoading = false;
-      state.messages.push({ role: 'assistant', content: partialText });
+      state.messages.push({ role: 'assistant', content: display });
       renderMessages();
       const aiDivs = document.getElementById('chat-messages').querySelectorAll('.msg-ai');
       aiDiv = aiDivs[aiDivs.length - 1];
       assistantAdded = true;
     } else {
       // Tokens siguientes: actualiza SOLO el último globo (eficiente, sin parpadeo)
-      state.messages[state.messages.length - 1].content = partialText;
-      if (aiDiv) aiDiv.innerHTML = renderMarkdown(partialText);
+      state.messages[state.messages.length - 1].content = display;
+      if (aiDiv) aiDiv.innerHTML = renderMarkdown(display);
     }
     feed.scrollTo({ top: feed.scrollHeight });
   });
 
   // Cierre: si no llegó ningún token (error), agrega el mensaje de error;
-  // si sí llegó, fija el texto final y hace un render limpio.
+  // si sí llegó, extrae/guarda la memoria y fija el texto final limpio.
   if (!assistantAdded) {
     state.isLoading = false;
     state.messages.push({ role: 'assistant', content: result.text });
   } else {
-    state.messages[state.messages.length - 1].content = result.text;
+    if (result.ok) mergeExpediente(extractMemPatch(result.text));
+    state.messages[state.messages.length - 1].content = stripMem(result.text);
   }
   renderMessages();
   focusChatInput();
@@ -611,6 +759,7 @@ function resetConversation() {
   document.getElementById('chat-input').value = '';
   updateWelcomeSubmitState();
   updateChatSubmitState();
+  renderWelcomeBack(); // refleja la memoria actualizada al volver al inicio
   showScreen('welcome');
 }
 
@@ -639,6 +788,7 @@ function focusChatInput() {
 
 function init() {
   renderStarters();
+  renderWelcomeBack(); // muestra el saludo de regreso si ya hay memoria
 
   const welcomeInput = document.getElementById('welcome-input');
   welcomeInput.addEventListener('input', updateWelcomeSubmitState);
