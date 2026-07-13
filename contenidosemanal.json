@@ -1,0 +1,101 @@
+{
+  "_lee_esto": "ENFOQUE DE LA SEMANA de PRACTIS. Cada objeto en 'semanas' cubre un rango de fechas (desde/hasta, formato AAAA-MM-DD). El sistema elige solo la semana cuyo rango contiene la fecha de hoy; si ninguna coincide, usa la ultima que ya empezo. Para agregar mas semanas, copia un bloque y cambia las fechas y los textos. 'general' aplica a cualquier giro; 'medicos' es la version para consultorios/medicos. Puedes agregar mas verticales (ej. 'abogados', 'restaurantes') con la misma estructura.",
+  "semanas": [
+    {
+      "desde": "2026-07-13",
+      "hasta": "2026-07-19",
+      "general": {
+        "titulo": "Conoce tu número base",
+        "enfoque": "No puedes mejorar lo que no mides. Esta semana define tu meta real: cuánto quieres vender y cuántos clientes nuevos quieres al mes. Sin meta, no hay contra qué comparar tus avances.",
+        "accion": "Escribe tu meta de ventas mensual y tu meta de clientes nuevos, y compártelas con PRACTIS para que las guarde.",
+        "tiempo": "20 minutos"
+      },
+      "medicos": {
+        "titulo": "Mide qué tan llena está tu agenda",
+        "enfoque": "Tu agenda es tu activo. Esta semana mide tu ocupación real: de los espacios que tuviste disponibles, cuántos se llenaron. Ese porcentaje es el número que vamos a subir mes con mes.",
+        "accion": "Cuenta cuántos espacios de consulta tuviste esta semana y cuántos se ocuparon; dile a PRACTIS tu % de ocupación.",
+        "tiempo": "15 minutos"
+      }
+    },
+    {
+      "desde": "2026-07-20",
+      "hasta": "2026-07-26",
+      "general": {
+        "titulo": "Reactiva a tus clientes dormidos",
+        "enfoque": "El cliente más barato de recuperar es el que ya te compró. Esta semana rescatamos a los que dejaron de venir. Un mensaje bien hecho reactiva más ventas que buscar desconocidos.",
+        "accion": "Haz una lista de 10 clientes que no te compran hace 3+ meses y contacta al menos a 5 con un mensaje personal.",
+        "tiempo": "45 minutos"
+      },
+      "medicos": {
+        "titulo": "Rescata pacientes que no regresan",
+        "enfoque": "Muchos pacientes no vuelven no porque estén molestos, sino porque nadie los invitó. Un recordatorio de revisión o seguimiento reactiva tu agenda sin gastar en publicidad.",
+        "accion": "Identifica 10 pacientes sin cita hace 6+ meses y mándales un recordatorio de revisión o seguimiento.",
+        "tiempo": "45 minutos"
+      }
+    },
+    {
+      "desde": "2026-07-27",
+      "hasta": "2026-08-02",
+      "general": {
+        "titulo": "Sube tu ticket sin perder clientes",
+        "enfoque": "No siempre necesitas más clientes: a veces necesitas que cada uno te deje más. Un paquete o un servicio complementario sube tu venta promedio sin sentirte vendiendo de más.",
+        "accion": "Diseña UN paquete o servicio adicional que le puedas ofrecer a tu cliente actual, y define su precio.",
+        "tiempo": "30 minutos"
+      },
+      "medicos": {
+        "titulo": "De consulta suelta a paquete de seguimiento",
+        "enfoque": "Una consulta aislada vale menos —para ti y para el paciente— que un plan de seguimiento. El paquete mejora el resultado clínico y estabiliza tu ingreso.",
+        "accion": "Arma un paquete de seguimiento o un estudio complementario para ofrecer en tus próximas consultas.",
+        "tiempo": "30 minutos"
+      }
+    },
+    {
+      "desde": "2026-08-03",
+      "hasta": "2026-08-09",
+      "general": {
+        "titulo": "Pide referencias con método",
+        "enfoque": "La recomendación es tu canal de venta más barato y de mayor confianza — pero casi nadie la pide en serio. Esta semana la vuelves un hábito, no una casualidad.",
+        "accion": "Pide a tus 5 mejores clientes que te recomienden con alguien; dales una frase lista para reenviar.",
+        "tiempo": "30 minutos"
+      },
+      "medicos": {
+        "titulo": "Convierte pacientes contentos en referidos",
+        "enfoque": "El paciente satisfecho recomienda si se lo facilitas. Una reseña o un referido bien pedido llena agenda con pacientes que ya llegan con confianza.",
+        "accion": "Pide a 5 pacientes satisfechos una reseña en línea o que te refieran a un familiar o amigo.",
+        "tiempo": "30 minutos"
+      }
+    },
+    {
+      "desde": "2026-08-10",
+      "hasta": "2026-08-16",
+      "general": {
+        "titulo": "Tapa la fuga: cancelaciones y no-shows",
+        "enfoque": "Cada cita o pedido que se cae es dinero que ya tenías y se te fue. Un recordatorio a tiempo es la mejora más barata y rentable que puedes hacer esta semana.",
+        "accion": "Implementa una confirmación 24 horas antes (WhatsApp o llamada) para citas, entregas o pedidos.",
+        "tiempo": "20 minutos para montarlo"
+      },
+      "medicos": {
+        "titulo": "Baja tus no-shows con un recordatorio",
+        "enfoque": "El no-show es el agujero silencioso de tu agenda. Un recordatorio la víspera recupera espacios que hoy pierdes sin darte cuenta.",
+        "accion": "Manda recordatorio por WhatsApp la tarde anterior a cada cita del día siguiente.",
+        "tiempo": "10 minutos al día"
+      }
+    },
+    {
+      "desde": "2026-08-17",
+      "hasta": "2026-08-23",
+      "general": {
+        "titulo": "Tu tiempo vale: delega una tarea",
+        "enfoque": "Si haces todo tú, el negocio no crece: se estanca en tu límite de horas. Delegar UNA sola tarea repetitiva esta semana te libera para lo que sí mueve la aguja.",
+        "accion": "Identifica una tarea que no tengas que hacer tú y delégala a alguien o a una herramienta.",
+        "tiempo": "1 hora para dejarla delegada"
+      },
+      "medicos": {
+        "titulo": "Suelta la agenda: delega confirmaciones",
+        "enfoque": "Confirmar citas y contestar mensajes no requiere tu título. Delegarlo te devuelve tiempo clínico y de descanso, y ese es el primer paso hacia la clínica con asociados.",
+        "accion": "Delega la confirmación de citas y el primer contacto a recepción o a una herramienta de mensajería.",
+        "tiempo": "1 hora para dejarlo montado"
+      }
+    }
+  ]
+}

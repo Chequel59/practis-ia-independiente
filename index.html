@@ -134,6 +134,9 @@
   .wb-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--cream); line-height: 1.1; margin-top: 6px; }
   .wb-commit { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.55; color: var(--cream-soft); margin-top: 12px; }
   .wb-commit em { font-style: italic; color: var(--gold-bright); }
+  .wb-focus { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.5; color: var(--cream-soft); margin-top: 10px; }
+  .wb-focus-label { display: inline-block; font-weight: 600; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-right: 8px; }
+  .wb-focus em { font-style: normal; color: var(--olive); }
   .wb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 22px; }
   .btn-wb { padding: 12px 24px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; text-transform: uppercase; }
   .btn-wb:hover { background: var(--gold-bright); }
@@ -485,6 +488,54 @@ function extractMemPatch(text) {
   try { return JSON.parse(json.trim()); } catch { return null; }
 }
 
+// ── Contenido / enfoque de la semana ──────────────────────────────
+let contenidoSemanal = null; // el bloque de la semana vigente ya elegido
+
+// Detecta el vertical del usuario a partir de su profesión/negocio.
+function matchVertical(exp) {
+  const t = (((exp.identidad && exp.identidad.profesion) || '') + ' ' + ((exp.identidad && exp.identidad.tipoNegocio) || '')).toLowerCase();
+  if (/m[eé]dic|dent|odont|nutri|psic|doctor|cl[ií]nic|consultor|salud|fisio|veterin/.test(t)) return 'medicos';
+  return 'general';
+}
+
+// Carga contenido-semanal.json y elige la semana cuyo rango contiene hoy
+// (o la última que ya empezó). Luego refresca la tarjeta de bienvenida.
+async function cargarContenido() {
+  try {
+    const res = await fetch('contenido-semanal.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const semanas = Array.isArray(data.semanas) ? data.semanas : [];
+    const hoy = hoyISO();
+    let elegida = semanas.find(s => s.desde <= hoy && hoy <= s.hasta);
+    if (!elegida) {
+      const empezadas = semanas.filter(s => s.desde <= hoy).sort((a, b) => a.desde < b.desde ? 1 : -1);
+      elegida = empezadas[0] || semanas[0] || null;
+    }
+    contenidoSemanal = elegida;
+    renderWelcomeBack();
+  } catch { /* si falla, PRACTIS funciona igual, solo sin enfoque de la semana */ }
+}
+
+// Devuelve el bloque de contenido relevante para el usuario (su vertical o general).
+function contenidoDelUsuario() {
+  if (!contenidoSemanal) return null;
+  const key = matchVertical(loadExpediente());
+  return contenidoSemanal[key] || contenidoSemanal.general || null;
+}
+
+// Arma el texto de "enfoque de la semana" que se manda al backend.
+function buildContenido() {
+  const c = contenidoDelUsuario();
+  if (!c) return '';
+  const lines = ['ENFOQUE DE LA SEMANA (menciónalo al saludar a quien regresa, o cuando encaje con su tema; ofrécelo, no lo fuerces):'];
+  if (c.titulo) lines.push('- Tema: ' + c.titulo);
+  if (c.enfoque) lines.push('- Enfoque: ' + c.enfoque);
+  if (c.accion) lines.push('- Acción sugerida: ' + c.accion);
+  if (c.tiempo) lines.push('- Tiempo a dedicarle: ' + c.tiempo);
+  return lines.join('\n');
+}
+
 // Pinta la tarjeta de "bienvenido de vuelta" si ya hay memoria con nombre.
 function renderWelcomeBack() {
   const el = document.getElementById('welcome-back');
@@ -495,11 +546,16 @@ function renderWelcomeBack() {
   const comp = exp.compromiso
     ? `<p class="wb-commit">La vez pasada te comprometiste a: <em>${escapeHtml(exp.compromiso)}</em></p>`
     : '';
+  const c = contenidoDelUsuario();
+  const foco = c
+    ? `<p class="wb-focus"><span class="wb-focus-label">Enfoque de esta semana</span> ${escapeHtml(c.titulo || '')}${c.tiempo ? ` · <em>${escapeHtml(c.tiempo)}</em>` : ''}</p>`
+    : '';
   el.innerHTML = `
     <div class="welcome-back-card">
       <div class="eyebrow eyebrow-bright">Bienvenido de vuelta</div>
       <h2 class="wb-title">Hola de nuevo, ${escapeHtml(nombre)}.</h2>
       ${comp}
+      ${foco}
       <div class="wb-actions">
         <button id="wb-checkin" class="btn-wb"><span>Hacer mi check-in de la semana</span><span>→</span></button>
         <button id="wb-reset" class="btn-wb-reset">Borrar mi memoria</button>
@@ -647,7 +703,7 @@ async function callAPIStream(messages, onChunk) {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages, memoria: buildMemoria() }),
+      body: JSON.stringify({ messages, memoria: buildMemoria(), contenido: buildContenido() }),
     });
 
     if (!response.ok || !response.body) {
@@ -789,6 +845,7 @@ function focusChatInput() {
 function init() {
   renderStarters();
   renderWelcomeBack(); // muestra el saludo de regreso si ya hay memoria
+  cargarContenido();   // carga el enfoque de la semana y refresca la tarjeta
 
   const welcomeInput = document.getElementById('welcome-input');
   welcomeInput.addEventListener('input', updateWelcomeSubmitState);
