@@ -1,880 +1,326 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0F2820" />
-<title>PRACTIS IA Independiente — Tu práctica vive · Tú la diriges</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRACTIS · Centro de Decisiones</title>
+<meta property="og:title" content="Construye un negocio que no dependa de ti.">
+<meta property="og:description" content="PRACTIS es tu Centro de Decisiones: no te da respuestas rápidas, te hace las preguntas correctas para que decidas mejor y construyas un negocio con vida propia.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:          #0F2820;
-    --bg-elev:     #163328;
-    --bg-deep:     #0A1F18;
-    --gold:        #C9A961;
-    --gold-bright: #E5C97A;
-    --gold-faint:  #5A4A2C;
-    --cream:       #F4E9CC;
-    --cream-soft:  #D8CBA5;
-    --olive:       #8FA593;
-    --olive-deep:  #5A6F60;
-    --hairline:    #2A4536;
-    --font-display: 'Cinzel', Georgia, serif;
-    --font-serif:   'Fraunces', Georgia, serif;
-    --font-sans:    'Instrument Sans', system-ui, sans-serif;
-    --font-mono:    'JetBrains Mono', monospace;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body { background: var(--bg); color: var(--cream); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
-  ::selection { background: var(--gold); color: var(--bg); }
-  button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
-  textarea { font: inherit; }
+:root{
+  --green:#0D2B1F; --green2:#1A4030; --green3:#0a2018;
+  --gold:#C9A84C; --gold2:#E8C97A; --gold-dim:rgba(201,168,76,.32);
+  --cream:#FAFAF7; --cream2:#F2EFE6; --muted:rgba(242,239,230,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',sans-serif;color:var(--cream);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(201,168,76,.10), transparent 60%),
+    radial-gradient(900px 500px at 90% 108%, rgba(26,64,48,.55), transparent 60%),
+    linear-gradient(160deg,var(--green3) 0%,var(--green) 45%,var(--green3) 100%);
+  background-attachment:fixed;min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 22px 70px}
+.fade{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none;opacity:1;transform:none}}
 
-  #app { height: 100vh; height: 100dvh; width: 100%; overflow-y: auto; background: var(--bg); }
-  .screen { display: none; }
-  .screen.active { display: block; }
-  .screen-chat.active { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:26px}
+.emblem{width:60px;height:60px}
+.wordmark{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.42em;font-size:20px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.42em}
+.tagline{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.85}
 
-  .gold-bar { height: 3px; background: linear-gradient(90deg, transparent 0%, var(--gold) 15%, var(--gold) 85%, transparent 100%); }
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:16px}
+h1{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(29px,6.6vw,44px);line-height:1.08;text-align:center;color:var(--cream);text-wrap:balance}
+.sub{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(16px,3.8vw,21px);color:var(--gold2);text-align:center;margin:16px auto 0;max-width:570px;font-weight:400;line-height:1.5}
 
-  .header { background: var(--bg); border-bottom: 1px solid var(--hairline); }
-  .header-inner { max-width: 1100px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .header-chat { position: sticky; top: 0; z-index: 10; }
-  .header-chat .header-inner { max-width: 960px; padding: 16px 24px; }
-  @media (min-width: 1024px) { .header-inner { padding: 24px 40px; } }
+.cta-wrap{text-align:center;margin:30px 0 0}
+.btn{display:inline-block;text-align:center;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.1em;
+  font-size:15px;color:#1a1206;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  border:none;border-radius:11px;padding:16px 32px;cursor:pointer;transition:transform .2s,box-shadow .3s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(201,168,76,.32)}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.microcopy{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:13px}
+.btn2{display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:3px;transition:color .2s,border-color .2s}
+.btn2:hover{color:var(--cream);border-color:var(--gold)}
+.sistema{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.72;margin-top:1px}
+.hostphoto{width:106px;height:106px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.38);margin:0 auto 15px;display:block}
+.seal{width:118px;height:118px;margin:0 auto 4px;display:block}
+.videowrap{margin-top:30px}
+.videobox{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--gold-dim);box-shadow:0 18px 50px rgba(0,0,0,.32);background:linear-gradient(160deg,var(--green2),var(--green3))}
+.videobox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.playbtn{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:transform .2s}
+.playbtn:hover{transform:scale(1.07)}
+.playbtn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.videolabel{position:absolute;left:0;right:0;bottom:0;padding:16px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);background:linear-gradient(0deg,rgba(10,32,24,.9),transparent);text-align:center;pointer-events:none}
+.videobox.playing .playbtn,.videobox.playing .videolabel{display:none}
 
-  .logo { display: flex; align-items: stretch; gap: 14px; }
-  .logo-mark { flex-shrink: 0; color: var(--gold); }
-  .logo-divider { width: 1px; background: var(--gold); opacity: 0.7; align-self: stretch; }
-  .logo-text { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
-  .logo-name { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; color: var(--gold); font-size: 1.4rem; line-height: 1; }
-  .logo-sub { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.22em; color: var(--olive); font-size: 0.62rem; text-transform: uppercase; }
-  .logo-compact .logo-mark { transform: scale(0.85); transform-origin: left center; }
-  .logo-compact .logo-name { font-size: 1.2rem; }
-  .logo-compact .logo-sub { font-size: 0.58rem; }
+.seclabel{display:flex;align-items:center;gap:14px;margin:52px 0 20px}
+.seclabel span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.seclabel::before,.seclabel::after{content:"";height:1px;flex:1;background:var(--gold-dim)}
 
-  .version-tag { font-family: var(--font-sans); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--olive); text-transform: uppercase; flex-shrink: 0; }
+h2{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(21px,4.6vw,27px);line-height:1.18;text-align:center;color:var(--cream);text-wrap:balance;margin-bottom:8px}
+.lead{font-size:16px;color:rgba(250,250,247,.86);text-align:center;max-width:570px;margin:0 auto}
+.lead b{color:var(--gold2);font-weight:600}
 
-  .container { max-width: 1100px; margin: 0 auto; padding: 56px 24px; }
-  @media (min-width: 1024px) { .container { padding: 80px 40px; } }
+.pains{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.pain{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.16);border-radius:12px;padding:15px 16px}
+.pain .mk{color:var(--gold2);font-size:17px;line-height:1.4;flex-shrink:0}
+.pain p{font-size:15px;color:rgba(250,250,247,.9)}
+.pain b{color:var(--gold2);font-weight:600}
 
-  .hero { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
-  @media (min-width: 1024px) { .hero { grid-template-columns: 8fr 4fr; margin-bottom: 80px; } }
+.reframe{margin-top:8px;background:linear-gradient(180deg,rgba(201,168,76,.09),rgba(13,43,31,.35));border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:14px;padding:26px 24px}
+.reframe p{font-family:'Fraunces',serif;font-size:clamp(17px,3.4vw,20px);line-height:1.55;color:var(--cream)}
+.reframe b{color:var(--gold2);font-style:italic}
 
-  .eyebrow { font-family: var(--font-sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
-  .eyebrow-bright { color: var(--gold-bright); }
+.whatis{text-align:center;max-width:590px;margin:0 auto 4px}
+.whatis p{font-size:16px;color:rgba(250,250,247,.88)}
+.whatis b{color:var(--gold2);font-weight:600}
 
-  .hero-title { font-family: var(--font-serif); font-weight: 400; line-height: 0.98; letter-spacing: -0.01em; color: var(--cream); font-size: clamp(2.5rem, 6.5vw, 4.8rem); }
-  .hero-title em { font-style: italic; color: var(--gold-bright); font-weight: 500; }
-  .hero-sub-col { padding-top: 0; }
-  @media (min-width: 1024px) { .hero-sub-col { padding-top: 32px; } }
-  .hero-sub { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.65; color: var(--cream-soft); }
-  .hero-sub em { font-family: var(--font-serif); color: var(--gold); }
-  .hero-sub + .hero-sub { margin-top: 16px; }
-  .hero-sub strong { font-weight: 600; color: var(--gold-bright); }
+.pillars{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.pillar{display:flex;gap:15px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:18px 18px}
+.pillar .ic{font-family:'Cinzel',serif;font-weight:700;font-size:15px;color:#1a1206;background:linear-gradient(180deg,var(--gold2),var(--gold));width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pillar h3{font-family:'Cinzel',serif;font-size:16.5px;font-weight:600;color:var(--cream);margin-bottom:5px}
+.pillar p{font-size:14.5px;color:rgba(250,250,247,.86)}
+.pillar .star{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.bigline{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,4vw,23px);color:var(--gold2);text-align:center;margin-top:24px}
 
-  .value-grid { display: grid; grid-template-columns: 1fr; gap: 40px 32px; margin-bottom: 64px; }
-  @media (min-width: 640px) { .value-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .value-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 80px; } }
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.fit{grid-template-columns:1fr}}
+.fitcard{border-radius:13px;padding:18px 18px}
+.fitcard.yes{background:rgba(201,168,76,.08);border:1px solid var(--gold-dim)}
+.fitcard.no{background:rgba(255,255,255,.02);border:1px solid rgba(242,239,230,.12)}
+.fitcard .h{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:11px}
+.fitcard.yes .h{color:var(--gold2)} .fitcard.no .h{color:var(--muted)}
+.fitcard ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fitcard li{font-size:14px;color:rgba(250,250,247,.86);padding-left:20px;position:relative;line-height:1.45}
+.fitcard.yes li::before{content:"✓";position:absolute;left:0;color:var(--gold2)}
+.fitcard.no li::before{content:"✕";position:absolute;left:0;color:rgba(242,239,230,.4)}
 
-  .value-prop { border-top: 1px solid var(--gold); padding-top: 18px; }
-  .value-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-  .value-num { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--gold); }
-  .value-h { font-family: var(--font-serif); font-weight: 500; font-size: 1.125rem; line-height: 1.2; color: var(--cream); }
-  .value-p { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6; color: var(--cream-soft); padding-left: 28px; }
+.host{background:rgba(255,255,255,.025);border:1px dashed var(--gold-dim);border-radius:14px;padding:22px;text-align:center}
+.host .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.host p{font-size:15px;color:rgba(250,250,247,.86)}
+.host b{color:var(--cream)}
+.host .said{font-family:'Fraunces',serif;font-style:italic;color:var(--gold2);margin-top:12px;font-size:15px}
 
-  .ejes-band { background: var(--bg-deep); border: 1px solid var(--hairline); margin: 0 -24px 64px; padding: 40px 24px; position: relative; }
-  .ejes-band::before, .ejes-band::after { content: ''; position: absolute; left: 24px; right: 24px; height: 1px; background: var(--gold); opacity: 0.4; }
-  .ejes-band::before { top: 0; }
-  .ejes-band::after { bottom: 0; }
-  @media (min-width: 1024px) { .ejes-band { margin: 0 -40px 80px; padding: 48px 40px; } .ejes-band::before, .ejes-band::after { left: 40px; right: 40px; } }
-  .ejes-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
-  @media (min-width: 768px) { .ejes-grid { grid-template-columns: repeat(5, 1fr); gap: 24px; } }
-  .eje-num { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--gold-bright); margin-bottom: 10px; }
-  .eje-name { font-family: var(--font-serif); font-weight: 500; font-size: 1.1rem; color: var(--cream); line-height: 1.2; margin-bottom: 8px; }
-  .eje-line { font-family: var(--font-serif); font-style: italic; font-size: 0.85rem; line-height: 1.4; color: var(--olive); }
+.testis{display:flex;flex-direction:column;gap:12px}
+.tcard{background:rgba(255,255,255,.035);border:1px solid rgba(201,168,76,.18);border-radius:14px;padding:20px 20px;position:relative}
+.tcard .qm{font-family:'Cinzel',serif;font-size:44px;line-height:.2;color:var(--gold-dim);display:block;height:20px}
+.tcard .quote{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:rgba(250,250,247,.92);line-height:1.58;margin-top:6px}
+.tcard .who{margin-top:15px;display:flex;flex-direction:column;gap:3px}
+.tcard .name{font-family:'Cinzel',serif;font-size:14px;color:var(--gold2);font-weight:600}
+.tcard .role{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-  .starters-intro { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 40px; }
-  @media (min-width: 1024px) { .starters-intro { grid-template-columns: 5fr 7fr; } }
-  .starters-title { font-family: var(--font-serif); font-weight: 400; color: var(--cream); font-size: clamp(1.8rem, 3.5vw, 2.4rem); line-height: 1.05; }
-  .starters-sub-col { padding-top: 0; }
-  @media (min-width: 1024px) { .starters-sub-col { padding-top: 24px; } }
-  .starters-sub { font-family: var(--font-sans); line-height: 1.65; color: var(--cream-soft); }
+.offer{background:linear-gradient(180deg,rgba(201,168,76,.12),rgba(13,43,31,.4));border:1px solid var(--gold);border-radius:16px;padding:28px 22px;text-align:center}
+.offer .price{font-family:'Cinzel',serif;font-size:clamp(26px,6vw,34px);font-weight:600;color:var(--gold2)}
+.offer .price span{font-family:'Instrument Sans',sans-serif;font-size:15px;color:var(--muted);font-weight:400;letter-spacing:.02em}
+.offer .terms{display:flex;flex-direction:column;gap:8px;margin:16px auto 0;max-width:420px}
+.offer .term{font-size:14.5px;color:rgba(250,250,247,.9);display:flex;gap:9px;align-items:flex-start;text-align:left}
+.offer .term b{color:var(--gold2);font-weight:600}
+.offer .term .c{color:var(--gold2);flex-shrink:0}
+.offer .btn{margin-top:22px}
+.offer .lock{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:14px}
 
-  .starter-group { margin-bottom: 40px; }
-  .starter-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 768px) { .starter-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .starter-grid { grid-template-columns: repeat(3, 1fr); } }
-
-  .prompt-card { text-align: left; width: 100%; background: var(--bg-elev); border: 1px solid var(--hairline); border-radius: 2px; padding: 16px 20px; transition: background 0.2s, border-color 0.2s; font-family: var(--font-sans); }
-  .prompt-card:hover { background: #1B3D2E; border-color: var(--gold); }
-  .prompt-text { color: var(--cream); font-size: 0.95rem; line-height: 1.45; }
-  .prompt-cta { display: flex; align-items: center; gap: 6px; margin-top: 12px; opacity: 0.7; color: var(--gold-bright); transition: opacity 0.2s; }
-  .prompt-card:hover .prompt-cta { opacity: 1; }
-  .prompt-cta-text { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; }
-
-  .input-area { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--gold); }
-  .input-wrap { position: relative; }
-  .textarea { width: 100%; background: var(--bg-elev); border: 1px solid var(--gold); color: var(--cream); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; padding: 16px 20px; padding-right: 128px; resize: none; border-radius: 2px; transition: border-color 0.2s; outline: none; }
-  .textarea::placeholder { color: var(--olive-deep); }
-  .textarea:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright); }
-
-  .btn-primary { position: absolute; bottom: 12px; right: 12px; padding: 10px 20px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; text-transform: uppercase; }
-  .btn-primary:hover:not(:disabled) { background: var(--gold-bright); }
-  .btn-primary:disabled { background: var(--olive-deep); color: var(--bg); cursor: not-allowed; opacity: 0.6; }
-
-  .disclaimer { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--hairline); }
-  .disclaimer p { font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.65; color: var(--olive); max-width: 720px; }
-  .disclaimer-footer { margin-top: 20px; font-family: var(--font-sans); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--olive-deep); text-transform: uppercase; }
-
-  .welcome-back-card { background: var(--bg-elev); border: 1px solid var(--gold); border-left: 3px solid var(--gold); border-radius: 2px; padding: 24px 28px; margin-bottom: 48px; }
-  .wb-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--cream); line-height: 1.1; margin-top: 6px; }
-  .wb-commit { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.55; color: var(--cream-soft); margin-top: 12px; }
-  .wb-commit em { font-style: italic; color: var(--gold-bright); }
-  .wb-focus { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.5; color: var(--cream-soft); margin-top: 10px; }
-  .wb-focus-label { display: inline-block; font-weight: 600; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-right: 8px; }
-  .wb-focus em { font-style: normal; color: var(--olive); }
-  .wb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 22px; }
-  .btn-wb { padding: 12px 24px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; text-transform: uppercase; }
-  .btn-wb:hover { background: var(--gold-bright); }
-  .btn-wb-reset { font-family: var(--font-sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--olive); text-transform: uppercase; transition: color 0.2s; }
-  .btn-wb-reset:hover { color: var(--gold); }
-
-  .chat-feed { flex: 1; overflow-y: auto; }
-  .chat-messages { max-width: 960px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 24px; }
-  @media (min-width: 1024px) { .chat-messages { padding: 32px 32px; } }
-
-  .msg-row { display: flex; }
-  .msg-row.user { justify-content: flex-end; }
-  .msg-bubble-user { max-width: 85%; }
-  @media (min-width: 768px) { .msg-bubble-user { max-width: 75%; } }
-  .msg-bubble-ai { max-width: 92%; width: 100%; }
-  @media (min-width: 768px) { .msg-bubble-ai { max-width: 85%; } }
-
-  .msg-label { font-family: var(--font-sans); font-weight: 600; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-  .msg-label-user { justify-content: flex-end; }
-
-  .msg-user { background: var(--gold); color: var(--bg); border-radius: 2px; padding: 14px 20px; font-family: var(--font-sans); font-size: 0.98rem; line-height: 1.6; font-weight: 500; }
-  .msg-user p + p { margin-top: 8px; }
-
-  .msg-ai { background: var(--bg-elev); border: 1px solid var(--hairline); border-left: 3px solid var(--gold); border-radius: 2px; padding: 18px 22px; font-family: var(--font-sans); font-size: 0.98rem; line-height: 1.6; color: var(--cream-soft); }
-  @media (min-width: 768px) { .msg-ai { padding: 20px 24px; } }
-
-  .md > * + * { margin-top: 14px; }
-  .md h2 { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; color: var(--cream); margin-top: 16px; margin-bottom: 4px; }
-  .md h3 { font-family: var(--font-serif); font-weight: 600; font-size: 1.125rem; color: var(--cream); margin-top: 12px; margin-bottom: 4px; }
-  .md h4 { font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem; color: var(--gold-bright); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 8px; margin-bottom: 2px; }
-  .md p { color: var(--cream-soft); line-height: 1.6; }
-  .md strong { font-weight: 600; color: var(--cream); }
-  .md em { font-style: italic; color: var(--olive); }
-  .md code { font-family: var(--font-mono); font-size: 0.9em; padding: 2px 6px; border-radius: 3px; background: var(--bg-deep); color: var(--gold); border: 1px solid var(--hairline); }
-  .md ul, .md ol { list-style: none; padding: 0; }
-  .md ul li, .md ol li { display: flex; gap: 12px; color: var(--cream-soft); line-height: 1.6; }
-  .md ul li + li, .md ol li + li { margin-top: 6px; }
-  .md ul li::before { content: "◆"; color: var(--gold); font-size: 0.6rem; margin-top: 7px; flex-shrink: 0; }
-  .md ol { counter-reset: list; }
-  .md ol li { counter-increment: list; }
-  .md ol li::before { content: counter(list) "."; font-family: var(--font-display); font-weight: 600; color: var(--gold); min-width: 20px; flex-shrink: 0; }
-  .md blockquote { padding: 4px 16px; border-left: 2px solid var(--gold); font-family: var(--font-serif); font-style: italic; color: var(--cream); }
-  .md hr { border: none; border-top: 1px solid var(--hairline); margin: 16px 0; }
-
-  .loading-bubble { background: var(--bg-elev); border: 1px solid var(--hairline); border-left: 3px solid var(--gold); border-radius: 2px; padding: 16px 24px; display: flex; align-items: center; gap: 6px; }
-  .loading-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: practisDot 1.4s infinite ease-in-out; }
-  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
-  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
-  .loading-text { margin-left: 12px; font-family: var(--font-serif); font-style: italic; font-size: 0.875rem; color: var(--olive); }
-
-  @keyframes practisDot { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
-
-  .chat-input-area { background: var(--bg); border-top: 1px solid var(--gold); }
-  .chat-input-inner { max-width: 960px; margin: 0 auto; padding: 16px 20px; }
-  @media (min-width: 1024px) { .chat-input-inner { padding: 18px 32px; } }
-  .chat-textarea { width: 100%; background: var(--bg-elev); border: 1px solid var(--hairline); color: var(--cream); font-family: var(--font-sans); font-size: 0.98rem; line-height: 1.55; padding: 14px 20px; padding-right: 112px; resize: none; border-radius: 2px; min-height: 52px; max-height: 200px; transition: border-color 0.2s; outline: none; }
-  .chat-textarea::placeholder { color: var(--olive-deep); }
-  .chat-textarea:focus { border-color: var(--gold); }
-  .chat-textarea:disabled { opacity: 0.5; }
-
-  .btn-chat { position: absolute; bottom: 10px; right: 10px; padding: 9px 16px; background: var(--gold); color: var(--bg); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 2px; display: flex; align-items: center; gap: 6px; transition: background 0.2s; text-transform: uppercase; }
-  .btn-chat:hover:not(:disabled) { background: var(--gold-bright); }
-  .btn-chat:disabled { background: var(--olive-deep); color: var(--bg); cursor: not-allowed; opacity: 0.6; }
-
-  .chat-hint { margin-top: 10px; font-family: var(--font-sans); font-size: 0.7rem; color: var(--olive-deep); display: flex; justify-content: space-between; align-items: center; }
-  .chat-hint .hint-right { display: none; }
-  @media (min-width: 768px) { .chat-hint .hint-right { display: inline; } }
-
-  .btn-reset { font-family: var(--font-sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--olive); text-transform: uppercase; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
-  .btn-reset:hover { color: var(--gold); }
-
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--gold-faint); }
+.closing{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--gold2);text-align:center;margin:52px auto 0;max-width:520px;line-height:1.6}
+.foot{text-align:center;margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,230,.4)}
 </style>
 </head>
 <body>
-  <!-- ===== CANDADO PRACTIS ===== -->
-<div id="practis-lock" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0a2018,#0D2B1F);font-family:system-ui,sans-serif;padding:24px">
-  <div style="max-width:360px;width:100%;text-align:center;color:#FAFAF7">
-    <h2 style="font-family:Georgia,serif;color:#E8C97A;font-weight:600;margin-bottom:8px">PRACTIS</h2>
-    <p style="color:rgba(250,250,247,.7);font-size:14px;margin-bottom:18px">Acceso solo para miembros. Escribe tu clave.</p>
-    <input id="practis-code" type="password" placeholder="Tu clave" style="width:100%;padding:13px;border-radius:10px;border:1px solid rgba(201,168,76,.4);background:rgba(0,0,0,.2);color:#FAFAF7;font-size:16px;text-align:center">
-    <button id="practis-enter" style="width:100%;margin-top:12px;padding:13px;border:none;border-radius:10px;background:linear-gradient(180deg,#E8C97A,#C9A84C);color:#1a1206;font-weight:700;font-size:15px;cursor:pointer">Entrar</button>
-    <p id="practis-err" style="color:#E8C97A;font-size:13px;margin-top:10px;min-height:16px"></p>
+<div class="wrap">
+
+<header class="brand fade">
+<svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<polygon points="50,7 88,28.5 88,71.5 50,93 12,71.5 12,28.5" fill="none" stroke="#C9A84C" stroke-width="2.4"/>
+<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="'Cinzel',serif" font-weight="700" font-size="44" fill="#E8C97A">P</text>
+</svg>
+<div class="wordmark">PRACTIS</div>
+<div class="tagline">Tu práctica vive · Tú la diriges</div>
+<div class="sistema">Sistema</div>
+</header>
+
+<div class="fade" style="animation-delay:.08s">
+<div class="eyebrow">Centro de Decisiones · para dueños de negocio · México</div>
+<h1>Construye un negocio que no dependa de ti.</h1>
+<div class="sub">PRACTIS es tu Centro de Decisiones. No te da respuestas rápidas: te hace las preguntas correctas —como un buen coach— para que tomes mejores decisiones y dejes de dirigir a ciegas.</div>
+<div class="cta-wrap">
+  <a href="diagnostico.html" class="btn">Haz tu diagnóstico gratis · 3 min</a>
+  <div class="microcopy">Descubre tus 5 caminos para crecer — sin costo, sin registro</div>
+  <a href="https://www.skool.com/practis-circulo" class="btn2" target="_blank" rel="noopener">¿Ya decidido? Entra directo a PRACTIS Círculo →</a>
+</div>
+</div>
+
+<div class="videowrap fade">
+  <div class="seclabel" style="margin:0 0 16px"><span>Qué es PRACTIS · 2 min</span></div>
+  <div class="videobox" id="videobox">
+    <video id="practisvideo" playsinline preload="none" poster="video-poster.jpg" controlslist="nodownload">
+      <source src="video-practis.mp4" type="video/mp4">
+      Tu navegador no reproduce este video.
+    </video>
+    <button class="playbtn" id="playbtn" type="button" aria-label="Reproducir video">
+      <svg width="26" height="30" viewBox="0 0 26 30" fill="#1a1206" xmlns="http://www.w3.org/2000/svg" style="margin-left:4px"><path d="M25 15 L0 30 L0 0 Z"/></svg>
+    </button>
+    <div class="videolabel">Qué es PRACTIS — tu Centro de Decisiones</div>
   </div>
+</div>
+
+<div class="seclabel fade"><span>¿Te suena?</span></div>
+<div class="pains fade">
+  <div class="pain"><span class="mk">—</span><p>Facturas bien, pero al final del mes <b>no sabes a dónde se fue el dinero</b>.</p></div>
+  <div class="pain"><span class="mk">—</span><p>No subes tus precios desde hace años <b>por miedo a perder clientes</b>.</p></div>
+  <div class="pain"><span class="mk">—</span><p>Si tú no estás, el negocio no factura. <b>No te puedes ni enfermar.</b></p></div>
+  <div class="pain"><span class="mk">—</span><p>Trabajas más horas que nadie de tu equipo <b>y eres el que menos se paga.</b></p></div>
+  <div class="pain"><span class="mk">—</span><p>Eres experto en tu profesión, no en números — <b>y nadie te lo enseñó.</b></p></div>
+</div>
+
+<div class="seclabel fade"><span>La verdad incómoda</span></div>
+<div class="reframe fade">
+  <p>No trabajas poco. El problema <b>no es esfuerzo</b> — es que cargas el negocio en la espalda y nunca nadie se sentó contigo a dirigirlo. Un negocio no se destraba con más horas ni más clientes. <b>Se destraba con las decisiones correctas:</b> qué cobrar, qué soltar, qué dejar de hacer.</p>
+</div>
+
+<div class="seclabel fade"><span>Qué es PRACTIS Círculo</span></div>
+<div class="whatis fade">
+  <p><b>No es un curso. No es una comunidad de likes.</b> Es tu Centro de Decisiones. Y funciona distinto: no te da respuestas rápidas, te hace las <b>preguntas correctas</b> para que TÚ decidas mejor. Traes tus decisiones reales (precios, clientes, cobrar, delegar, crecer) y las trabajamos juntos.</p>
+</div>
+<div class="pillars fade">
+  <div class="pillar">
+    <div class="ic">IA</div>
+    <div><h3>PRACTIS IA · 24/7 <span class="star">Piensa contigo, no por ti</span></h3><p>Un asesor con <b>contexto fiscal mexicano</b>, disponible a cualquier hora. No te suelta una respuesta genérica: te ayuda a pensar tu decisión —como lo haría un buen coach— pero sin esperar y sin tarifa por hora.</p></div>
+  </div>
+  <div class="pillar">
+    <div class="ic">✦</div>
+    <div><h3>Sesión en vivo cada semana</h3><p>Diagnóstico de casos reales y plan concreto, en grupo. Ves cómo se piensa un negocio desde adentro — aunque el caso no sea el tuyo.</p></div>
+  </div>
+  <div class="pillar">
+    <div class="ic">90</div>
+    <div><h3>Diagnóstico inicial + plan de 90 días</h3><p>Al entrar, una radiografía de tu negocio y un plan claro para los próximos 90 días. Sabes exactamente qué mover primero.</p></div>
+  </div>
+  <div class="pillar">
+    <div class="ic">◎</div>
+    <div><h3>Círculo cerrado de pares</h3><p>Profesionistas y dueños saliendo de la misma jaula que tú. Dejas de dirigir a ciegas y en soledad.</p></div>
+  </div>
+</div>
+<div class="bigline fade">No te quita tiempo. Te lo devuelve.</div>
+
+<div class="seclabel fade"><span>Vive el método en 2 minutos</span></div>
+<div class="whatis fade">
+  <p>Antes de darte números, PRACTIS empieza como empieza siempre: <b>con las preguntas correctas</b>. Respóndete 7 preguntas —sin registro— y vas a sentir, en 2 minutos, por qué esto no es otra IA.</p>
+</div>
+<div class="cta-wrap fade" style="margin-top:18px">
+  <a href="preguntas.html" class="btn">Hazte las 7 preguntas →</a>
+</div>
+
+<div class="seclabel fade"><span>Los 5 Caminos para aumentar tus ventas</span></div>
+<div class="whatis fade">
+  <p>Todo negocio — el tuyo también — crece por <b>solo 5 caminos</b>. La mayoría empuja uno y descuida los otros cuatro. PRACTIS trabaja los cinco contigo — y tu diagnóstico gratis te muestra por cuál empezar.</p>
+</div>
+<div class="pillars fade">
+  <div class="pillar"><div class="ic">1</div><div><h3>Más prospectos</h3><p>Que te llegue gente nueva sin depender de la suerte ni de rogar referidos.</p></div></div>
+  <div class="pillar"><div class="ic">2</div><div><h3>Mejor conversión</h3><p>Que más de los que llegan se queden — con un proceso, no con presión.</p></div></div>
+  <div class="pillar"><div class="ic">3</div><div><h3>Ticket más alto</h3><p>Cobrar lo que vales sin perder clientes: empaquetar, no abaratar.</p></div></div>
+  <div class="pillar"><div class="ic">4</div><div><h3>Más frecuencia</h3><p>Que el cliente regrese y se quede — no atenderlo una vez y que desaparezca.</p></div></div>
+  <div class="pillar"><div class="ic">5</div><div><h3>Mejor margen</h3><p>Que de cada peso que entra, te quede más a ti.</p></div></div>
+</div>
+<div class="whatis fade" style="margin-top:18px">
+  <p>Mejora <b>solo un poco cada uno</b> y el efecto se multiplica entre sí. Adentro calculamos por dónde puede crecer tu negocio, y trabajamos los caminos que a ti te faltan — con más de <b>80 estrategias</b>.</p>
+</div>
+
+<div class="seclabel fade"><span>¿Es para ti?</span></div>
+<div class="fit fade">
+  <div class="fitcard yes">
+    <div class="h">Sí, si…</div>
+    <ul>
+      <li>Eres médico, abogado, contador, psicólogo, arquitecto, consultor o dueño de una empresa de hasta 10 personas.</li>
+      <li>Facturas, pero el negocio no crece — o crece a costa de tu vida.</li>
+      <li>Ya no quieres cargar el negocio en la espalda, y estás listo para tomar decisiones.</li>
+    </ul>
+  </div>
+  <div class="fitcard no">
+    <div class="h">No, si…</div>
+    <ul>
+      <li>Buscas una receta mágica sin cambiar nada de cómo operas.</li>
+      <li>Quieres otro curso más para guardar y no ver.</li>
+      <li>Crees que tu único problema es que "faltan clientes".</li>
+    </ul>
+  </div>
+</div>
+
+<div class="seclabel fade"><span>Quién dirige el Círculo</span></div>
+<div class="host fade">
+  <img class="hostphoto" src="foto-ezequiel.jpg" alt="Ezequiel González Ruiz, fundador de PRACTIS" loading="lazy">
+  <div class="k">El fundador</div>
+  <p><b>Ezequiel González Ruiz</b> · Más de 20 años leyendo negocios desde la banca y la consultoría (UNAM · ITAM · Harvard). Salió de su propia jaula de oro; hoy ayuda a profesionistas y dueños a salir de la suya.</p>
+  <p class="said">"Leer un negocio y decir qué mover es, literalmente, lo que he hecho 20 años. Ahora lo pongo a tu alcance por el precio de una comida al mes."</p>
+</div>
+
+<div class="seclabel fade"><span>Lo que dicen adentro</span></div>
+<div class="testis fade">
+  <div class="tcard">
+    <span class="qm">“</span>
+    <p class="quote">Desde el primer momento encuentras soluciones a tus problemas de negocio y conectas con otros dueños. El Centro de Decisiones Empresariales me ayudó a identificar a mi cliente ideal y mis diferenciadores frente a la competencia. Hoy PRACTIS es mi arma para ir un paso adelante.</p>
+    <div class="who"><span class="name">Dr. Guillermo Rodríguez Anaya</span><span class="role">Médico geriatra</span></div>
+  </div>
+  <div class="tcard">
+    <span class="qm">“</span>
+    <p class="quote">Las preguntas de PRACTIS me hicieron revisar cuánto cobro y por qué no subía mis precios. Revisé toda mi cartera y descubrí qué clientes de verdad sostienen el despacho y cuáles solo me quitaban tiempo y energía. Me llevó a tomar decisiones que traía pendientes desde hacía años.</p>
+    <div class="who"><span class="name">Baldur Salazar</span><span class="role">Salazar y Asociados · Abogado</span></div>
+  </div>
+  <div class="tcard">
+    <span class="qm">“</span>
+    <p class="quote">Creía que tenía una estrategia comercial. El análisis de PRACTIS me mostró que estaba equivocado — y me ayudó a retomar el rumbo.</p>
+    <div class="who"><span class="name">Anuar Reyna</span><span class="role">Arova · Selección de personal</span></div>
+  </div>
+</div>
+
+<div class="seclabel fade" id="entrar"><span>Entra hoy</span></div>
+<div class="offer fade">
+  <svg class="seal" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="60" cy="60" r="57" stroke="#C9A84C" stroke-width="1.4"/>
+    <circle cx="60" cy="60" r="49" stroke="#C9A84C" stroke-width="0.7" opacity="0.55"/>
+    <defs><path id="sealpath" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+    <text fill="#C9A84C" font-family="'JetBrains Mono',monospace" font-size="7.4" letter-spacing="1.3"><textPath href="#sealpath" startOffset="1%">· SATISFACCIÓN GARANTIZADA · O SE TE DEVUELVE </textPath></text>
+    <text x="60" y="54" text-anchor="middle" font-family="'Cinzel',serif" font-weight="700" font-size="30" fill="#E8C97A">14</text>
+    <text x="60" y="73" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="3" fill="#C9A84C">DÍAS</text>
+    <line x1="41" y1="60" x2="49" y2="60" stroke="#C9A84C" stroke-width="0.8"/>
+    <line x1="71" y1="60" x2="79" y2="60" stroke="#C9A84C" stroke-width="0.8"/>
+  </svg>
+  <div class="price">$59 USD <span>/ mes</span></div>
+  <div class="terms">
+    <div class="term"><span class="c">✓</span><p><b>Garantía de 14 días.</b> Si no es para ti, se te devuelve — sin preguntas.</p></div>
+    <div class="term"><span class="c">✓</span><p><b>Precio congelado de por vida.</b> Cuando la membresía suba, tú conservas tu tarifa para siempre.</p></div>
+    <div class="term"><span class="c">✓</span><p>Cancela cuando quieras. Sin ataduras.</p></div>
+  </div>
+  <a href="diagnostico.html" class="btn">Empieza por tu diagnóstico gratis</a>
+  <a href="https://www.skool.com/practis-circulo" class="btn2" target="_blank" rel="noopener">o entra directo a PRACTIS Círculo →</a>
+  <div class="lock">Los fundadores conservan $59 para siempre</div>
+</div>
+
+<p class="closing fade">"Yo ya salí de una jaula… ahora me dedico a ayudar a otros a salir de la suya."</p>
+<div class="foot">PRACTIS · Tu negocio vive · Tú lo diriges</div>
 </div>
 <script>
 (function(){
-  var CLAVE = "PRACTIS2026";   // <-- cambia esto por tu clave secreta
-  var lock = document.getElementById('practis-lock');
-  function abrir(){ lock.style.display='none'; }
-  if(localStorage.getItem('practis_ok')==='1'){ abrir(); }
-  function check(){
-    if(document.getElementById('practis-code').value === CLAVE){
-      localStorage.setItem('practis_ok','1'); abrir();
-    } else { document.getElementById('practis-err').textContent='Clave incorrecta.'; }
-  }
-  document.getElementById('practis-enter').onclick = check;
-  document.getElementById('practis-code').addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
+  var box=document.getElementById('videobox'),
+      vid=document.getElementById('practisvideo'),
+      btn=document.getElementById('playbtn');
+  if(!box||!vid||!btn) return;
+  btn.addEventListener('click',function(){
+    box.classList.add('playing');
+    vid.controls=true;
+    vid.play();
+  });
+  vid.addEventListener('play',function(){ box.classList.add('playing'); });
 })();
 </script>
-<!-- ===== FIN CANDADO ===== -->
-
-<div class="gold-bar"></div>
-
-<div id="app">
-
-  <!-- WELCOME -->
-  <div id="welcome-screen" class="screen active">
-    <header class="header">
-      <div class="header-inner">
-        <div class="logo">
-          <svg class="logo-mark" width="54" height="54" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-label="PRACTIS">
-            <path d="M 27 5 L 46 16 L 46 38 L 27 49 L 8 38 L 8 16 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <text x="27" y="35" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">P</text>
-          </svg>
-          <div class="logo-divider"></div>
-          <div class="logo-text">
-            <span class="logo-name">PRACTIS</span>
-            <span class="logo-sub">IA Independiente</span>
-          </div>
-        </div>
-        <span class="version-tag">v1.0 · México</span>
-      </div>
-    </header>
-
-    <div class="container">
-
-      <div id="welcome-back"></div>
-
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Un asesor — no un chatbot</div>
-          <h1 class="hero-title">El asesor de cabecera del <em>empresario mexicano.</em></h1>
-        </div>
-        <div class="hero-sub-col">
-          <p class="hero-sub">Para profesionistas independientes y dueños de pequeñas empresas que ya pasaron de <em>"cómo arranco"</em> a <em>"cómo crezco sin morir en el intento"</em>.</p>
-          <p class="hero-sub">Construye contigo una <strong>estrategia integral</strong> del negocio, te <strong>enfoca</strong> en lo que sí mueve tus metas, te dice cuánto tiempo dedicarle — y cada <strong>miércoles</strong> revisamos tus avances en la sesión en vivo.</p>
-          <p class="hero-sub">Te devuelve <strong>plan</strong>, no motivación.</p>
-        </div>
-      </section>
-
-      <section class="value-grid">
-        <div class="value-prop"><div class="value-head"><span class="value-num">01</span><h3 class="value-h">La realidad de tu mercado</h3></div><p class="value-p">Parte de tu mercado, tu competencia y tu situación actual — no de teoría. Nada de fórmulas genéricas ni ejemplos de Silicon Valley que no aplican a tu negocio.</p></div>
-        <div class="value-prop"><div class="value-head"><span class="value-num">02</span><h3 class="value-h">Memoria viva, no desmemoriada</h3></div><p class="value-p">Recuerda tu giro, tus números, tus retos pasados, los compromisos que te pusiste la última vez. No arranca de cero cada mensaje.</p></div>
-        <div class="value-prop"><div class="value-head"><span class="value-num">03</span><h3 class="value-h">Diagnóstico antes de prescribir</h3></div><p class="value-p">Pregunta antes de aconsejar. Tres datos antes de un plan. Cero respuestas genéricas de YouTube.</p></div>
-        <div class="value-prop"><div class="value-head"><span class="value-num">04</span><h3 class="value-h">Los 5 ejes que mueven una empresa</h3></div><p class="value-p">Finanzas · Operación · Comercial · Recursos Humanos · Visión y Legado. Cubre el ciclo completo del dueño.</p></div>
-      </section>
-
-      <section class="ejes-band">
-        <div class="eyebrow eyebrow-bright">Los cinco ejes vivos</div>
-        <div class="ejes-grid">
-          <div><div class="eje-num">01</div><div class="eje-name">Administración y Finanzas</div><div class="eje-line">Tu negocio en números, sin mentirte.</div></div>
-          <div><div class="eje-num">02</div><div class="eje-name">Operación</div><div class="eje-line">Cómo funciona cuando tú no estás.</div></div>
-          <div><div class="eje-num">03</div><div class="eje-name">Área Comercial</div><div class="eje-line">Clientes sin sentirte vendedor de tianguis.</div></div>
-          <div><div class="eje-num">04</div><div class="eje-name">Recursos Humanos</div><div class="eje-line">Tu equipo: palanca o jaula.</div></div>
-          <div><div class="eje-num">05</div><div class="eje-name">Visión y Legado</div><div class="eje-line">Tu negocio con vida propia.</div></div>
-        </div>
-      </section>
-
-      <section>
-        <div class="starters-intro">
-          <div><div class="eyebrow">Comienza por uno</div><h2 class="starters-title">Una pregunta concreta abre la puerta.</h2></div>
-          <div class="starters-sub-col"><p class="starters-sub">Elige la que más se parezca a lo que te quita el sueño esta semana — o escribe la tuya abajo. No te va a hacer rellenar formularios. Va a empezar diagnosticando.</p></div>
-        </div>
-
-        <div id="starters-container"></div>
-
-        <div class="input-area">
-          <div class="eyebrow">O escribe lo tuyo</div>
-          <div class="input-wrap">
-            <textarea id="welcome-input" class="textarea" rows="3" placeholder="Ej: Tengo una clínica dental con 2 empleados desde hace 4 años. Quiero abrir un segundo consultorio pero no sé si los números me dan…"></textarea>
-            <button id="welcome-submit" class="btn-primary" disabled><span>Empezar</span><span>→</span></button>
-          </div>
-        </div>
-
-        <footer class="disclaimer">
-          <p>Cuando una pregunta requiere abogado, contador titulado o profesional de salud mental, PRACTIS IA te lo dirá sin titubear. No finge experticia que no tiene. Para casos de decisión vinculante en fiscal, legal o salud, consulta a un profesional humano calificado.</p>
-          <p class="disclaimer-footer">PRACTIS · Tu práctica vive · Tú la diriges</p>
-        </footer>
-      </section>
-
-    </div>
-  </div>
-
-  <!-- CHAT -->
-  <div id="chat-screen" class="screen screen-chat">
-    <header class="header header-chat">
-      <div class="header-inner">
-        <div class="logo logo-compact">
-          <svg class="logo-mark" width="40" height="40" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-label="PRACTIS">
-            <path d="M 27 5 L 46 16 L 46 38 L 27 49 L 8 38 L 8 16 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <text x="27" y="35" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">P</text>
-          </svg>
-          <div class="logo-divider"></div>
-          <div class="logo-text"><span class="logo-name">PRACTIS</span><span class="logo-sub">IA Independiente</span></div>
-        </div>
-        <button id="reset-btn" class="btn-reset"><span>Nueva sesión</span><span>↺</span></button>
-      </div>
-    </header>
-
-    <div id="chat-feed" class="chat-feed">
-      <div id="chat-messages" class="chat-messages"></div>
-    </div>
-
-    <div class="chat-input-area">
-      <div class="chat-input-inner">
-        <div class="input-wrap">
-          <textarea id="chat-input" class="chat-textarea" rows="1" placeholder="Sigue la conversación…"></textarea>
-          <button id="chat-submit" class="btn-chat" disabled><span>Enviar</span><span>→</span></button>
-        </div>
-        <div class="chat-hint">
-          <span>Enter para enviar · Shift+Enter para línea nueva</span>
-          <span class="hint-right">Tu práctica vive · Tú la diriges</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<script>
-const STARTER_GROUPS = [
-  { eyebrow: "Si es tu primera vez", prompts: [
-    "Es mi primera vez aquí. Preséntate y empecemos por conocer mi negocio.",
-    "Quiero que me hagas el ejercicio de pequeños incrementos con mis números.",
-  ]},
-  { eyebrow: "Si vienes con un dolor activo", prompts: [
-    "Llevo años con los mismos precios y me da miedo subirlos. ¿Cómo lo hago sin perder clientes?",
-    "No sé cuánto gano realmente en mi negocio. Ayúdame a sacar los números reales.",
-    "Tengo un empleado que no rinde y no sé qué hacer.",
-    "Quiero irme de vacaciones pero todo depende de mí. ¿Por dónde empiezo?",
-    "Llevo 5 años igual. No avanzo, no retrocedo. ¿Qué está pasando?",
-  ]},
-  { eyebrow: "Si quieres mapeo estratégico", prompts: [
-    "Haz un diagnóstico rápido de mi negocio en los 5 ejes.",
-    "Quiero hacer mi planeación del trimestre. Guíame.",
-    "Ayúdame a definir mi cliente ideal con precisión.",
-  ]},
-  { eyebrow: "Si vienes con un tema delicado", prompts: [
-    "Mi mejor cliente representa demasiado de mis ingresos y me preocupa. ¿Qué hago?",
-    "Estoy considerando despedir a alguien. Ayúdame a pensarlo bien.",
-  ]},
-];
-
-const state = { messages: [], isLoading: false };
-
-// ═══════════════════════════════════════════════════════════════════
-// EXPEDIENTE DEL NEGOCIO — memoria persistente en el navegador
-// Guarda identidad, metas, historial de check-ins y compromiso pendiente.
-// Vive en localStorage (por dispositivo). Se le inyecta a PRACTIS en cada
-// petición para que "recuerde" entre sesiones.
-// ═══════════════════════════════════════════════════════════════════
-const EXP_KEY = 'practis_expediente_v1';
-const CHECKIN_PROMPT = 'Hagamos mi check-in de la semana.';
-const MEM_OPEN = '[[MEM]]';
-const MEM_CLOSE = '[[/MEM]]';
-
-function loadExpediente() {
-  try { return JSON.parse(localStorage.getItem(EXP_KEY)) || {}; }
-  catch { return {}; }
-}
-function saveExpediente(exp) {
-  try { localStorage.setItem(EXP_KEY, JSON.stringify(exp)); } catch {}
-}
-function resetExpediente() {
-  try { localStorage.removeItem(EXP_KEY); } catch {}
-}
-function hoyISO() {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-}
-function cleanObj(o) {
-  const out = {};
-  Object.keys(o || {}).forEach(k => {
-    const v = o[k];
-    if (v !== null && v !== undefined && String(v).trim() !== '') out[k] = v;
-  });
-  return out;
-}
-
-// Mezcla un "parche" (lo que PRACTIS aprendió este turno) en el expediente.
-function mergeExpediente(patch) {
-  if (!patch || typeof patch !== 'object') return;
-  const exp = loadExpediente();
-  if (!exp.identidad) exp.identidad = {};
-  if (!exp.metas) exp.metas = {};
-  if (!Array.isArray(exp.historial)) exp.historial = [];
-  if (patch.identidad) Object.assign(exp.identidad, cleanObj(patch.identidad));
-  if (patch.metas) Object.assign(exp.metas, cleanObj(patch.metas));
-  if (patch.compromiso && String(patch.compromiso).trim()) exp.compromiso = String(patch.compromiso).trim();
-  if (patch.checkin && typeof patch.checkin === 'object') {
-    const ci = cleanObj(patch.checkin);
-    if (Object.keys(ci).length) {
-      ci.fecha = hoyISO();
-      exp.historial.push(ci);
-      if (exp.historial.length > 12) exp.historial = exp.historial.slice(-12);
-    }
-  }
-  exp.ultimaVisita = hoyISO();
-  saveExpediente(exp);
-}
-
-// Arma el texto de memoria que se manda al backend (incluye fecha de hoy).
-function buildMemoria() {
-  const exp = loadExpediente();
-  const lines = ['CONTEXTO DE SISTEMA — Fecha de hoy: ' + hoyISO() + '.'];
-  const id = exp.identidad || {};
-  if (id.nombre || id.profesion || id.tipoNegocio || id.clientes) {
-    lines.push('');
-    lines.push('MEMORIA DEL USUARIO (de sesiones anteriores — trátala como cierta; NO vuelvas a preguntar lo que ya está aquí):');
-    if (id.nombre) lines.push('- Nombre: ' + id.nombre);
-    if (id.profesion) lines.push('- Profesión / giro: ' + id.profesion);
-    if (id.tipoNegocio) lines.push('- Tipo de negocio: ' + id.tipoNegocio);
-    if (id.clientes) lines.push('- Clientes: ' + id.clientes);
-    const m = exp.metas || {};
-    const metaTxt = [m.ventas ? ('ventas ' + m.ventas) : '', m.clientes ? ('clientes ' + m.clientes) : ''].filter(Boolean).join(' · ');
-    if (metaTxt) lines.push('- Metas: ' + metaTxt);
-    if (exp.compromiso) lines.push('- Compromiso pendiente de la vez pasada (retómalo antes que nada): ' + exp.compromiso);
-    if (Array.isArray(exp.historial) && exp.historial.length) {
-      lines.push('- Últimos check-ins:');
-      exp.historial.slice(-4).forEach(h => {
-        const parts = [];
-        if (h.ventas) parts.push('ventas ' + h.ventas);
-        if (h.clientes) parts.push('clientes ' + h.clientes);
-        if (h.queHizo) parts.push('hizo ' + h.queHizo);
-        if (h.aprendizaje) parts.push('aprendió ' + h.aprendizaje);
-        lines.push('  · ' + (h.fecha || '') + ' — ' + parts.join(', '));
-      });
-    }
-  }
-  return lines.join('\n');
-}
-
-// Quita el bloque [[MEM]]…[[/MEM]] del texto visible del asistente.
-function stripMem(text) {
-  const i = text.indexOf(MEM_OPEN);
-  return i === -1 ? text : text.slice(0, i).replace(/\s+$/, '');
-}
-// Extrae y parsea el parche JSON del bloque [[MEM]]…[[/MEM]] (o null).
-function extractMemPatch(text) {
-  const i = text.indexOf(MEM_OPEN);
-  if (i === -1) return null;
-  let json = text.slice(i + MEM_OPEN.length);
-  const j = json.indexOf(MEM_CLOSE);
-  if (j !== -1) json = json.slice(0, j);
-  try { return JSON.parse(json.trim()); } catch { return null; }
-}
-
-// ── Contenido / enfoque de la semana ──────────────────────────────
-let contenidoSemanal = null; // el bloque de la semana vigente ya elegido
-
-// Detecta el vertical del usuario a partir de su profesión/negocio.
-function matchVertical(exp) {
-  const t = (((exp.identidad && exp.identidad.profesion) || '') + ' ' + ((exp.identidad && exp.identidad.tipoNegocio) || '')).toLowerCase();
-  if (/m[eé]dic|dent|odont|nutri|psic[oó]l|doctor|cl[ií]nic|consultorio|salud|fisio|veterin|terapeut/.test(t)) return 'medicos';
-  if (/ferret|tienda|comercio|abarrote|boutique|restaur|caf[eé]|negocio|taller|mec[aá]nic|refacci|papeler|farmacia|miscel|mueble|zapat|ropa|mostrador|panader|tortiller|carnicer|verduler|est[eé]tic|barber|sal[oó]n|lavander|florer|jugueter|licorer|vinater|oficio|local/.test(t)) return 'comercio';
-  return 'general';
-}
-
-// Carga contenido-semanal.json y elige la semana cuyo rango contiene hoy
-// (o la última que ya empezó). Luego refresca la tarjeta de bienvenida.
-async function cargarContenido() {
-  try {
-    const res = await fetch('contenido-semanal.json', { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    const semanas = Array.isArray(data.semanas) ? data.semanas : [];
-    const hoy = hoyISO();
-    let elegida = semanas.find(s => s.desde <= hoy && hoy <= s.hasta);
-    if (!elegida) {
-      const empezadas = semanas.filter(s => s.desde <= hoy).sort((a, b) => a.desde < b.desde ? 1 : -1);
-      elegida = empezadas[0] || semanas[0] || null;
-    }
-    contenidoSemanal = elegida;
-    renderWelcomeBack();
-  } catch { /* si falla, PRACTIS funciona igual, solo sin enfoque de la semana */ }
-}
-
-// Devuelve el bloque de contenido relevante para el usuario (su vertical o general).
-function contenidoDelUsuario() {
-  if (!contenidoSemanal) return null;
-  const key = matchVertical(loadExpediente());
-  return contenidoSemanal[key] || contenidoSemanal.general || null;
-}
-
-// Arma el texto de "enfoque de la semana" que se manda al backend.
-function buildContenido() {
-  const c = contenidoDelUsuario();
-  if (!c) return '';
-  const lines = ['ENFOQUE DE LA SEMANA (menciónalo al saludar a quien regresa, o cuando encaje con su tema; ofrécelo, no lo fuerces):'];
-  if (c.titulo) lines.push('- Tema: ' + c.titulo);
-  if (c.enfoque) lines.push('- Enfoque: ' + c.enfoque);
-  if (c.accion) lines.push('- Acción sugerida: ' + c.accion);
-  if (c.tiempo) lines.push('- Tiempo a dedicarle: ' + c.tiempo);
-  return lines.join('\n');
-}
-
-// Pinta la tarjeta de "bienvenido de vuelta" si ya hay memoria con nombre.
-function renderWelcomeBack() {
-  const el = document.getElementById('welcome-back');
-  if (!el) return;
-  const exp = loadExpediente();
-  const nombre = exp.identidad && exp.identidad.nombre;
-  if (!nombre) { el.innerHTML = ''; return; }
-  const comp = exp.compromiso
-    ? `<p class="wb-commit">La vez pasada te comprometiste a: <em>${escapeHtml(exp.compromiso)}</em></p>`
-    : '';
-  const c = contenidoDelUsuario();
-  const foco = c
-    ? `<p class="wb-focus"><span class="wb-focus-label">Enfoque de esta semana</span> ${escapeHtml(c.titulo || '')}${c.tiempo ? ` · <em>${escapeHtml(c.tiempo)}</em>` : ''}</p>`
-    : '';
-  el.innerHTML = `
-    <div class="welcome-back-card">
-      <div class="eyebrow eyebrow-bright">Bienvenido de vuelta</div>
-      <h2 class="wb-title">Hola de nuevo, ${escapeHtml(nombre)}.</h2>
-      ${comp}
-      ${foco}
-      <div class="wb-actions">
-        <button id="wb-checkin" class="btn-wb"><span>Hacer mi check-in de la semana</span><span>→</span></button>
-        <button id="wb-reset" class="btn-wb-reset">Borrar mi memoria</button>
-      </div>
-    </div>`;
-  document.getElementById('wb-checkin').addEventListener('click', () => startConversation(CHECKIN_PROMPT));
-  document.getElementById('wb-reset').addEventListener('click', () => {
-    if (confirm('¿Borrar la memoria de PRACTIS en este dispositivo? Se perderán tus metas e historial guardados.')) {
-      resetExpediente();
-      renderWelcomeBack();
-    }
-  });
-}
-
-function renderStarters() {
-  const container = document.getElementById('starters-container');
-  container.innerHTML = '';
-  STARTER_GROUPS.forEach(group => {
-    const groupEl = document.createElement('div');
-    groupEl.className = 'starter-group';
-    const eyebrow = document.createElement('div');
-    eyebrow.className = 'eyebrow';
-    eyebrow.textContent = group.eyebrow;
-    groupEl.appendChild(eyebrow);
-    const grid = document.createElement('div');
-    grid.className = 'starter-grid';
-    group.prompts.forEach(prompt => {
-      const btn = document.createElement('button');
-      btn.className = 'prompt-card';
-      btn.innerHTML = `<p class="prompt-text">"${escapeHtml(prompt)}"</p>
-        <div class="prompt-cta"><span class="prompt-cta-text">Comenzar con esta</span><span>→</span></div>`;
-      btn.addEventListener('click', () => startConversation(prompt));
-      grid.appendChild(btn);
-    });
-    groupEl.appendChild(grid);
-    container.appendChild(groupEl);
-  });
-}
-
-function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
-function parseInline(text) {
-  let html = escapeHtml(text);
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/(^|[^*])\*([^*\s][^*]*[^*\s]|[^*\s])\*(?!\*)/g, '$1<em>$2</em>');
-  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-  return html;
-}
-
-function renderMarkdown(text) {
-  const lines = text.split('\n');
-  const blocks = [];
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    if (line.trim() === '') { i++; continue; }
-    const h = line.match(/^(#{1,3})\s+(.+)/);
-    if (h) { blocks.push({ type: 'h' + h[1].length, content: h[2] }); i++; continue; }
-    if (/^[-•*]\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^[-•*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^[-•*]\s+/, '')); i++; }
-      blocks.push({ type: 'ul', items }); continue;
-    }
-    if (/^\d+[.)]\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^\d+[.)]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\d+[.)]\s+/, '')); i++; }
-      blocks.push({ type: 'ol', items }); continue;
-    }
-    if (line.startsWith('> ')) {
-      const q = [];
-      while (i < lines.length && lines[i].startsWith('> ')) { q.push(lines[i].replace(/^>\s/, '')); i++; }
-      blocks.push({ type: 'quote', content: q.join(' ') }); continue;
-    }
-    if (/^[-=─═*_]{3,}$/.test(line)) { blocks.push({ type: 'hr' }); i++; continue; }
-    const para = [line];
-    i++;
-    while (i < lines.length && lines[i].trim() !== '' && !/^#{1,3}\s/.test(lines[i]) && !/^[-•*]\s/.test(lines[i]) && !/^\d+[.)]\s/.test(lines[i]) && !lines[i].startsWith('> ') && !/^[-=─═*_]{3,}$/.test(lines[i])) {
-      para.push(lines[i]); i++;
-    }
-    blocks.push({ type: 'p', content: para.join(' ') });
-  }
-  return blocks.map(b => {
-    switch (b.type) {
-      case 'h1': return `<h2>${parseInline(b.content)}</h2>`;
-      case 'h2': return `<h3>${parseInline(b.content)}</h3>`;
-      case 'h3': return `<h4>${parseInline(b.content)}</h4>`;
-      case 'ul': return `<ul>${b.items.map(it => `<li><span>${parseInline(it)}</span></li>`).join('')}</ul>`;
-      case 'ol': return `<ol>${b.items.map(it => `<li><span>${parseInline(it)}</span></li>`).join('')}</ol>`;
-      case 'quote': return `<blockquote>${parseInline(b.content)}</blockquote>`;
-      case 'hr': return `<hr>`;
-      default: return `<p>${parseInline(b.content)}</p>`;
-    }
-  }).join('');
-}
-
-function logoMarkSVG(size) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
-    <path d="M 27 5 L 46 16 L 46 38 L 27 49 L 8 38 L 8 16 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-    <text x="27" y="35" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">P</text>
-  </svg>`;
-}
-
-function renderMessages() {
-  const container = document.getElementById('chat-messages');
-  container.innerHTML = '';
-  state.messages.forEach(msg => {
-    if (msg.role === 'user') {
-      const row = document.createElement('div');
-      row.className = 'msg-row user';
-      row.innerHTML = `<div class="msg-bubble-user">
-        <div class="msg-label msg-label-user">Tú</div>
-        <div class="msg-user">${msg.content.split('\n').map(l => `<p>${escapeHtml(l)}</p>`).join('')}</div>
-      </div>`;
-      container.appendChild(row);
-    } else {
-      const row = document.createElement('div');
-      row.className = 'msg-row';
-      row.innerHTML = `<div class="msg-bubble-ai">
-        <div class="msg-label">${logoMarkSVG(16)}PRACTIS IA</div>
-        <div class="msg-ai md">${renderMarkdown(msg.content)}</div>
-      </div>`;
-      container.appendChild(row);
-    }
-  });
-  if (state.isLoading) {
-    const row = document.createElement('div');
-    row.className = 'msg-row';
-    row.innerHTML = `<div class="msg-bubble-ai">
-      <div class="msg-label">${logoMarkSVG(16)}PRACTIS IA</div>
-      <div class="loading-bubble">
-        <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
-        <span class="loading-text">diagnosticando…</span>
-      </div>
-    </div>`;
-    container.appendChild(row);
-  }
-  const feed = document.getElementById('chat-feed');
-  requestAnimationFrame(() => { feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); });
-}
-
-// Lee el stream SSE de Anthropic (reenviado por la Edge Function) y va
-// entregando el texto acumulado a onChunk conforme llega, token por token.
-async function callAPIStream(messages, onChunk) {
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages, memoria: buildMemoria(), contenido: buildContenido() }),
-    });
-
-    if (!response.ok || !response.body) {
-      let errData = {};
-      try { errData = await response.json(); } catch {}
-      console.error('Backend error:', errData);
-      return { ok: false, text: '**Error de servicio:** ' + (errData.error || 'desconocido') + '\n\nIntenta de nuevo en unos segundos.' };
-    }
-
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let fullText = '';
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop(); // guarda la última línea incompleta
-      for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed.startsWith('data:')) continue;
-        const dataStr = trimmed.slice(5).trim();
-        if (!dataStr || dataStr === '[DONE]') continue;
-        try {
-          const ev = JSON.parse(dataStr);
-          if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') {
-            fullText += ev.delta.text;
-            if (onChunk) onChunk(fullText);
-          }
-        } catch { /* Anthropic envía otros eventos; los ignoramos */ }
-      }
-    }
-
-    return { ok: true, text: fullText || 'Sin respuesta. Intenta de nuevo.' };
-  } catch (err) {
-    console.error('Network error:', err);
-    return { ok: false, text: '**Problema de conexión.** Verifica tu internet e intenta de nuevo.\n\n*' + (err.message || 'desconocido') + '*' };
-  }
-}
-
-// Orquesta una respuesta en streaming: muestra los dots hasta el primer token,
-// luego va pintando solo el último globo de PRACTIS IA (sin re-render completo).
-async function runStream(messagesToSend) {
-  state.isLoading = true;
-  renderMessages(); // muestra los dots "diagnosticando…"
-
-  let assistantAdded = false;
-  let aiDiv = null;
-  const feed = document.getElementById('chat-feed');
-
-  const result = await callAPIStream(messagesToSend, (partialText) => {
-    // stripMem oculta el bloque de guardado [[MEM]]…[[/MEM]] para que el
-    // usuario NUNCA lo vea; guardamos ya limpio en el historial.
-    const display = stripMem(partialText);
-    if (!assistantAdded) {
-      // Primer token: quita los dots, agrega el globo del asistente
-      state.isLoading = false;
-      state.messages.push({ role: 'assistant', content: display });
-      renderMessages();
-      const aiDivs = document.getElementById('chat-messages').querySelectorAll('.msg-ai');
-      aiDiv = aiDivs[aiDivs.length - 1];
-      assistantAdded = true;
-    } else {
-      // Tokens siguientes: actualiza SOLO el último globo (eficiente, sin parpadeo)
-      state.messages[state.messages.length - 1].content = display;
-      if (aiDiv) aiDiv.innerHTML = renderMarkdown(display);
-    }
-    feed.scrollTo({ top: feed.scrollHeight });
-  });
-
-  // Cierre: si no llegó ningún token (error), agrega el mensaje de error;
-  // si sí llegó, extrae/guarda la memoria y fija el texto final limpio.
-  if (!assistantAdded) {
-    state.isLoading = false;
-    state.messages.push({ role: 'assistant', content: result.text });
-  } else {
-    if (result.ok) mergeExpediente(extractMemPatch(result.text));
-    state.messages[state.messages.length - 1].content = stripMem(result.text);
-  }
-  renderMessages();
-  focusChatInput();
-}
-
-async function startConversation(text) {
-  if (!text.trim()) return;
-  state.messages = [{ role: 'user', content: text.trim() }];
-  showScreen('chat');
-  await runStream([...state.messages]);
-}
-
-async function sendMessage(text) {
-  if (!text.trim() || state.isLoading) return;
-  state.messages.push({ role: 'user', content: text.trim() });
-  document.getElementById('chat-input').value = '';
-  autoResizeChatInput();
-  updateChatSubmitState();
-  await runStream([...state.messages]);
-}
-
-function resetConversation() {
-  if (state.messages.length > 0) {
-    if (!confirm('¿Iniciar nueva sesión? Se perderá la conversación actual.')) return;
-  }
-  state.messages = [];
-  state.isLoading = false;
-  document.getElementById('welcome-input').value = '';
-  document.getElementById('chat-input').value = '';
-  updateWelcomeSubmitState();
-  updateChatSubmitState();
-  renderWelcomeBack(); // refleja la memoria actualizada al volver al inicio
-  showScreen('welcome');
-}
-
-function showScreen(name) {
-  document.getElementById('welcome-screen').classList.toggle('active', name === 'welcome');
-  document.getElementById('chat-screen').classList.toggle('active', name === 'chat');
-  window.scrollTo(0, 0);
-}
-
-function updateWelcomeSubmitState() {
-  document.getElementById('welcome-submit').disabled = !document.getElementById('welcome-input').value.trim();
-}
-function updateChatSubmitState() {
-  const input = document.getElementById('chat-input');
-  document.getElementById('chat-submit').disabled = !input.value.trim() || state.isLoading;
-}
-function autoResizeChatInput() {
-  const input = document.getElementById('chat-input');
-  input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 200) + 'px';
-}
-function focusChatInput() {
-  const input = document.getElementById('chat-input');
-  if (input) setTimeout(() => input.focus(), 50);
-}
-
-function init() {
-  renderStarters();
-  renderWelcomeBack(); // muestra el saludo de regreso si ya hay memoria
-  cargarContenido();   // carga el enfoque de la semana y refresca la tarjeta
-
-  const welcomeInput = document.getElementById('welcome-input');
-  welcomeInput.addEventListener('input', updateWelcomeSubmitState);
-  welcomeInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault();
-      if (welcomeInput.value.trim()) startConversation(welcomeInput.value);
-    }
-  });
-  document.getElementById('welcome-submit').addEventListener('click', () => {
-    if (welcomeInput.value.trim()) startConversation(welcomeInput.value);
-  });
-
-  const chatInput = document.getElementById('chat-input');
-  chatInput.addEventListener('input', () => { autoResizeChatInput(); updateChatSubmitState(); });
-  chatInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault();
-      if (chatInput.value.trim() && !state.isLoading) sendMessage(chatInput.value);
-    }
-  });
-  document.getElementById('chat-submit').addEventListener('click', () => {
-    if (chatInput.value.trim() && !state.isLoading) sendMessage(chatInput.value);
-  });
-
-  document.getElementById('reset-btn').addEventListener('click', resetConversation);
-}
-
-document.addEventListener('DOMContentLoaded', init);
-</script>
-
 </body>
 </html>
